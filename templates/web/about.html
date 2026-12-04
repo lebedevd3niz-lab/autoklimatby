@@ -1,0 +1,45 @@
+{% extends 'web/base.html' %}
+{% load static %}
+{% block content %}
+<div class="page-intro">
+<div class="container">
+<nav class="breadcrumbs" aria-label="Хлебные крошки">
+<a href="{% url 'web:home' %}">Главная</a>
+<span aria-hidden="true">/</span>
+<span aria-current="page">О компании</span>
+</nav>
+<p class="overline">АВТОКЛИМАТБАЙ</p>
+<h1>Комфорт начинается<br>
+<em>с правильной системы</em>
+</h1>
+<p>Оборудование, запчасти и услуги для автомобильного климата.</p>
+</div>
+</div>
+<section class="section about-page">
+<div class="container about-page-grid">
+<div class="about-page-image">
+<img src="{% static 'images/heater-editorial.webp' %}" alt="Автономный отопитель на рабочем столе" loading="lazy">
+</div>
+<div class="about-page-copy">
+<p class="overline">НАШЕ НАПРАВЛЕНИЕ</p>
+<h2>Тепло и прохлада<br>там, где вы едете</h2>
+<p>АвтоклиматБай специализируется на автомобильных кондиционерах, автономных отопителях и комплектующих. В каталоге можно изучить оборудование, а в разделе услуг — направления установки, обслуживания и ремонта.</p>
+<p>Информация о конкретных товарах, наличии и условиях работы обновляется владельцем каталога.</p>
+<div class="about-page-actions">
+<a class="button button-primary" href="{% url 'web:catalog' %}">Открыть каталог</a>
+<a class="button button-outline" href="{% url 'web:services' %}">Услуги</a>
+</div>
+</div>
+</div>
+</section>
+<section class="contact-cta">
+<div class="container contact-cta-inner">
+<div>
+<p class="overline">ОСТАВАЙТЕСЬ НА СВЯЗИ</p>
+<h2>Контактная информация</h2>
+<p>Адрес и телефон будут опубликованы после подтверждения владельцем.</p>
+</div>
+<a class="button button-primary" href="{% url 'web:contacts' %}">Контакты</a>
+</div>
+</section>
+{% endblock %}

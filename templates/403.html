@@ -1,0 +1,6 @@
+{% extends 'web/base.html' %}{% block content %}<div class="container error-page">
+<p class="overline">403</p>
+<h1>Доступ закрыт</h1>
+<p>У вас нет прав для просмотра этой страницы.</p>
+<a class="button button-primary" href="{% url 'web:home' %}">На главную</a>
+</div>{% endblock %}

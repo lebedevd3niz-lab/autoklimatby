@@ -1,0 +1,39 @@
+{% extends 'web/base.html' %}
+{% block content %}
+<div class="page-intro">
+<div class="container">
+<nav class="breadcrumbs" aria-label="Хлебные крошки">
+<a href="{% url 'web:home' %}">Главная</a>
+<span aria-hidden="true">/</span>
+<span aria-current="page">Контакты</span>
+</nav>
+<p class="overline">СВЯЗЬ</p>
+<h1>Будем на связи</h1>
+<p>Проверенные контактные данные компании будут размещены здесь после подтверждения владельцем.</p>
+</div>
+</div>
+<section class="section contacts-section">
+<div class="container contact-columns">
+<div class="contact-card">
+<span class="contact-card-icon" aria-hidden="true">
+<svg viewBox="0 0 48 48">
+<path d="M24 43s14-12 14-24a14 14 0 1 0-28 0c0 12 14 24 14 24Z"/>
+<circle cx="24" cy="19" r="5"/>
+</svg>
+</span>
+<p class="overline">РАСПОЛОЖЕНИЕ</p>
+<h2>Предварительная карточка на карте</h2>
+<p>Перед поездкой проверьте адрес, часы работы и телефон в карточке организации. Эти сведения ещё не подтверждены владельцем сайта.</p>
+<a class="button button-primary" href="https://yandex.by/maps/org/avtoklimatbay/45579169941/" target="_blank" rel="noopener noreferrer">Открыть Яндекс Карты</a>
+</div>
+<div class="contact-card contact-card-secondary">
+<p class="overline">ВАЖНО</p>
+<h2>Контакты уточняются</h2>
+<p>Мы не публикуем неподтверждённый номер телефона или адрес. Когда владелец предоставит данные, они появятся здесь и в шапке сайта.</p>
+<div class="contact-rule">
+</div>
+<p>Личный кабинет и онлайн-обращения появятся на следующем этапе после подключения SMS.</p>
+</div>
+</div>
+</section>
+{% endblock %}
