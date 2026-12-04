@@ -1,0 +1,77 @@
+{% extends 'web/base.html' %}
+{% load static %}
+{% block content %}
+<section class="interior-hero services-hero">
+<img src="{% static 'images/service-editorial.webp' %}" alt="Работа с оборудованием автомобильной климатической системы">
+<div class="interior-shade">
+</div>
+<div class="container interior-content">
+<nav class="breadcrumbs" aria-label="Хлебные крошки">
+<a href="{% url 'web:home' %}">Главная</a>
+<span aria-hidden="true">/</span>
+<span aria-current="page">Услуги</span>
+</nav>
+<p class="overline">СЕРВИС АВТОМОБИЛЬНОГО КЛИМАТА</p>
+<h1>Забота о системе<br>
+<em>в каждой детали</em>
+</h1>
+<p>Установка, ремонт и обслуживание оборудования для комфорта в автомобиле.</p>
+</div>
+</section>
+<section class="section">
+<div class="container">
+<div class="section-heading">
+<div>
+<p class="overline">НАПРАВЛЕНИЯ</p>
+<h2>Чем можем помочь</h2>
+</div>
+<p>Конкретный объём работ и условия уточняются при обращении в компанию.</p>
+</div>
+<div class="service-grid">
+<article class="service-tile">
+<span class="service-icon" aria-hidden="true">
+<svg viewBox="0 0 64 64">
+<path d="M10 26h44v26H10zM18 26v-8h28v8M17 37h30M22 44h20"/>
+</svg>
+</span>
+<h3>Установка</h3>
+<p>Монтаж климатического оборудования и подготовка системы к эксплуатации.</p>
+</article>
+<article class="service-tile">
+<span class="service-icon" aria-hidden="true">
+<svg viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="21"/>
+<circle cx="32" cy="32" r="7"/>
+<path d="M32 11v14M53 32H39M32 53V39M11 32h14"/>
+</svg>
+</span>
+<h3>Обслуживание</h3>
+<p>Проверка состояния, уход за узлами и плановые работы с системой.</p>
+</article>
+<article class="service-tile">
+<span class="service-icon" aria-hidden="true">
+<svg viewBox="0 0 64 64">
+<path d="M16 49 47 18M12 52l9-2-7-7zM39 14l11 11M20 15h15M20 15v15M44 49H29M44 49V34"/>
+</svg>
+</span>
+<h3>Ремонт</h3>
+<p>Поиск причины неисправности и восстановление работоспособности оборудования.</p>
+</article>
+</div>
+</div>
+</section>
+<section class="section process-section">
+<div class="container process-inner">
+<div>
+<p class="overline">КАК НАЧАТЬ</p>
+<h2>Сначала задача.<br>
+<span class="muted">Потом решение.</span>
+</h2>
+</div>
+<div class="process-copy">
+<p>Расскажите, какое оборудование установлено в автомобиле и что нужно сделать. Актуальные способы связи владелец добавит на страницу контактов.</p>
+<a class="button button-primary" href="{% url 'web:contacts' %}">Открыть контакты</a>
+</div>
+</div>
+</section>
+{% endblock %}

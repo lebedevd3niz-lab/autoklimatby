@@ -18,10 +18,12 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "django.contrib.sitemaps",
     "apps.core",
     "apps.accounts",
     "apps.catalog",
     "apps.tickets",
+    "apps.web",
 ]
 
 MIDDLEWARE = [
@@ -32,6 +34,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "apps.web.middleware.NoIndexMiddleware",
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -98,3 +101,4 @@ OTP_MAX_SENDS_PER_HOUR = int(os.getenv("OTP_MAX_SENDS_PER_HOUR", "5"))
 OTP_MAX_SENDS_PER_IP_HOUR = int(os.getenv("OTP_MAX_SENDS_PER_IP_HOUR", "20"))
 OTP_GLOBAL_DAILY_LIMIT = int(os.getenv("OTP_GLOBAL_DAILY_LIMIT", "500"))
 TESTING = False
+PUBLIC_INDEXING_ENABLED = os.getenv("PUBLIC_INDEXING_ENABLED", "false").lower() == "true"

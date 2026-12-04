@@ -1,0 +1,21 @@
+{% extends 'web/base.html' %}
+{% block content %}
+<div class="page-intro">
+<div class="container">
+<nav class="breadcrumbs" aria-label="Хлебные крошки">
+<a href="{% url 'web:home' %}">Главная</a>
+<span aria-hidden="true">/</span>
+<span aria-current="page">Персональные данные</span>
+</nav>
+<p class="overline">ИНФОРМАЦИЯ</p>
+<h1>Персональные данные</h1>
+</div>
+</div>
+<section class="section">
+<div class="container narrow-prose">
+<h2>Документ готовится</h2>
+<p>Владелец сайта должен предоставить и утвердить политику обработки персональных данных до запуска форм входа и обращений. Сейчас публичный сайт не принимает номера телефонов, сообщения или заказы.</p>
+<p>Для вопросов о компании откройте <a href="{% url 'web:contacts' %}">раздел контактов</a>.</p>
+</div>
+</section>
+{% endblock %}

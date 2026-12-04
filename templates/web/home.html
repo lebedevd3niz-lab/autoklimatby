@@ -1,0 +1,105 @@
+{% extends 'web/base.html' %}
+{% load static %}
+{% block content %}
+<section class="hero">
+<img class="hero-image" src="{% static 'images/hero-climate.webp' %}" alt="Тёмный салон автомобиля с системой климат-контроля" fetchpriority="high">
+<div class="hero-shade">
+</div>
+<div class="container hero-content">
+<p class="overline">
+<span class="accent-line">
+</span> АВТОМОБИЛЬНЫЙ КЛИМАТ</p>
+<h1>Комфорт <em>в любую</em>
+<br>погоду</h1>
+<p class="hero-lead">Автономные отопители, кондиционеры, комплектующие и профессиональное обслуживание</p>
+<div class="hero-actions">
+<a class="button button-primary" href="{% url 'web:catalog' %}">Перейти в каталог</a>
+<a class="button button-outline" href="{% url 'web:services' %}">Наши услуги</a>
+</div>
+</div>
+<div class="container hero-bottom">
+<span>ТЕПЛО · ПРОХЛАДА · КОНТРОЛЬ</span>
+<span>АВТОКЛИМАТБАЙ / БЕЛАРУСЬ</span>
+</div>
+</section>
+
+<section class="section categories-section" aria-labelledby="categories-title">
+<div class="container">
+<div class="section-heading">
+<div>
+<p class="overline">КАТАЛОГ</p>
+<h2 id="categories-title">Оборудование<br>
+<span class="muted">под вашу задачу</span>
+</h2>
+</div>
+<p>От автономного обогрева до систем охлаждения и комплектующих.</p>
+</div>{% if categories %}<div class="category-grid">{% for category in categories %}<a class="category-card category-card-{{ forloop.counter }}" href="{% url 'web:category' category.slug %}">{% if category.image %}<img src="{{ category.image.url }}" alt="" loading="lazy">{% elif forloop.first %}<img src="{% static 'images/heater-editorial.webp' %}" alt="" loading="lazy">{% endif %}<span class="category-overlay">
+</span>
+<span class="category-index">0{{ forloop.counter }}</span>
+<span class="category-name">{{ category.name }}</span>
+<span class="category-link">Смотреть товары</span>
+</a>{% endfor %}</div>{% else %}<div class="empty-state">
+<h3>Каталог наполняется</h3>
+<p>Категории появятся здесь после добавления в панель управления.</p>
+</div>{% endif %}</div>
+</section>
+
+<section class="section featured-section" aria-labelledby="featured-title">
+<div class="container">
+<div class="section-heading section-heading-inline">
+<div>
+<p class="overline">ПОДБОРКА</p>
+<h2 id="featured-title">Рекомендуемое<br>
+<span class="muted">оборудование</span>
+</h2>
+</div>
+<a class="text-link" href="{% url 'web:catalog' %}">Весь каталог</a>
+</div>{% if featured %}<div class="product-grid">{% for product in featured %}{% include 'web/includes/product_card.html' %}{% endfor %}</div>{% else %}<div class="empty-state">
+<h3>Товары скоро появятся</h3>
+<p>После публикации товаров владелец сможет отметить избранные для этой подборки.</p>
+</div>{% endif %}</div>
+</section>
+
+<section class="services-band" aria-labelledby="services-band-title">
+<div class="services-band-image">
+<img src="{% static 'images/service-editorial.webp' %}" alt="Работа с оборудованием автомобильной климатической системы" loading="lazy">
+</div>
+<div class="services-band-content">
+<p class="overline">СЕРВИС</p>
+<h2 id="services-band-title">Техника работает лучше, когда о ней заботятся</h2>
+<p>Установка, диагностика, обслуживание и ремонт климатического оборудования автомобиля.</p>
+<div class="service-list">
+<span>Установка оборудования</span>
+<span>Обслуживание систем</span>
+<span>Ремонт и диагностика</span>
+</div>
+<a class="button button-primary" href="{% url 'web:services' %}">Смотреть услуги</a>
+</div>
+</section>
+
+<section class="section about-teaser">
+<div class="container about-teaser-inner">
+<div>
+<p class="overline">О КОМПАНИИ</p>
+<h2>Климат для каждого<br>
+<span class="muted">вашего маршрута</span>
+</h2>
+</div>
+<div>
+<p>АвтоклиматБай работает с автомобильными кондиционерами, автономными отопителями и запасными частями. На сайте вы сможете изучить направления и выбрать подходящее оборудование.</p>
+<a class="text-link" href="{% url 'web:about' %}">Подробнее о компании</a>
+</div>
+</div>
+</section>
+
+<section class="contact-cta">
+<div class="container contact-cta-inner">
+<div>
+<p class="overline">СВЯЗЬ</p>
+<h2>Остались вопросы<br>по оборудованию?</h2>
+<p>Проверенные контакты будут опубликованы владельцем. Пока можно открыть предварительную карточку компании на карте.</p>
+</div>
+<a class="button button-primary" href="{% url 'web:contacts' %}">Контактная информация</a>
+</div>
+</section>
+{% endblock %}

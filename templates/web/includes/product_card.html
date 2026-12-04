@@ -1,0 +1,24 @@
+{% load static %}
+<article class="product-card">
+  <a class="product-card-media" href="{% url 'web:product' product.slug %}" aria-label="Открыть товар {{ product.name }}">
+    {% with cover=product.cover_image %}{% if cover %}<img src="{{ cover.image.url }}" alt="{{ cover.alt_text }}" loading="lazy">{% else %}<img src="{% static 'images/product-placeholder.svg' %}" alt="" loading="lazy">{% endif %}{% endwith %}
+    {% if is_preview and product.sku|slice:':5' == 'DEMO-' %}<span class="demo-tag">Демо</span>{% endif %}
+  </a>
+  <div class="product-card-body">
+    <span class="eyebrow">{{ product.category.name }}</span>
+    <h3>
+<a href="{% url 'web:product' product.slug %}">{{ product.name }}</a>
+</h3>
+    <p class="product-sku">Артикул: {{ product.sku }}</p>
+    <div class="product-card-bottom">
+<div>{% if product.price is not None %}<strong class="product-price">{{ product.price|floatformat:2 }} <span>BYN</span>
+</strong>{% else %}<strong class="product-price price-request">Цена уточняется</strong>{% endif %}<span class="stock {% if product.stock_quantity == 0 %}stock-empty{% endif %}">{% if product.stock_quantity is None %}Наличие уточняется{% elif product.stock_quantity == 0 %}Нет в наличии{% else %}В наличии{% endif %}</span>
+</div>
+<a class="card-open" href="{% url 'web:product' product.slug %}" aria-label="Подробнее о {{ product.name }}">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M12 5v14M5 12h14"/>
+</svg>
+</a>
+</div>
+  </div>
+</article>

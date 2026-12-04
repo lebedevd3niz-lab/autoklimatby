@@ -109,6 +109,11 @@ class Product(models.Model):
     def __str__(self):
         return f"{self.sku} · {self.name}"
 
+    @property
+    def cover_image(self):
+        images = list(self.images.all())
+        return next((image for image in images if image.is_primary), images[0] if images else None)
+
 
 class ProductImage(models.Model):
     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="images")

@@ -1,6 +1,6 @@
 # АвтоклиматБай
 
-Фундамент будущего каталога автокондиционеров, отопителей и услуг для Беларуси. Сейчас готовится **этап 1**, а публичный сайт, Excel и настоящие SMS ещё не реализованы. Фактическое состояние: [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
+Сайт-каталог автокондиционеров, отопителей и услуг для Беларуси. Фундамент этапа 1 и публичные страницы этапа 2 реализованы; Excel, настоящий вход по SMS и развёртывание ещё впереди. Фактическое состояние: [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
 
 ## Локальная проверка для разработчика
 
@@ -26,12 +26,13 @@ export DJANGO_SETTINGS_MODULE=config.settings.development
 export DJANGO_SECRET_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
 export OTP_SECRET="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
 python manage.py migrate
-python manage.py bootstrap_roles
-python manage.py create_owner
+python manage.py seed_demo
 python manage.py runserver
 ```
 
-Откройте `http://127.0.0.1:8000/admin/`. Публичный сайт пока отсутствует. Остановить тестовую БД: `docker stop autoklimatby-local-db`; повторно запустить: `docker start autoklimatby-local-db`.
+Откройте `http://127.0.0.1:8000/` для сайта. Если нужен вход в Admin, выполните `python manage.py bootstrap_roles` и `python manage.py create_owner` с интерактивным вводом телефона и пароля, затем откройте `http://127.0.0.1:8000/admin/`. Команда `seed_demo` добавляет **условные** товары и цены только в локальный режим; её не запускают на сервере. Повторный запуск не создаёт дубликатов. Без неё страницы работают с пустыми состояниями до добавления настоящих товаров в Admin. Остановить тестовую БД: `docker stop autoklimatby-local-db`; повторно запустить: `docker start autoklimatby-local-db`.
+
+В Cloud-среде для локального просмотра используйте `python manage.py runserver 0.0.0.0:3000` вместо последней команды и откройте настроенный HTTP Preview порта 3000. Адрес `127.0.0.1` внутри Cloud не открывается на вашем компьютере без этой настройки.
 
 `compose.yaml`, `Caddyfile` и скрипты подготовлены, но развёртывание относится к этапу 5. Не запускайте на публичном VPS до завершения функций и проверки восстановления. Порядок и ограничения — в [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 

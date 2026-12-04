@@ -1,0 +1,6 @@
+{% extends 'web/base.html' %}{% block content %}<div class="container error-page">
+<p class="overline">500</p>
+<h1>Что-то пошло не так</h1>
+<p>Попробуйте открыть страницу позже.</p>
+<a class="button button-primary" href="{% url 'web:home' %}">На главную</a>
+</div>{% endblock %}

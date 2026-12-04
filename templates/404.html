@@ -1,0 +1,6 @@
+{% extends 'web/base.html' %}{% block content %}<div class="container error-page">
+<p class="overline">404</p>
+<h1>Страница не найдена</h1>
+<p>Возможно, адрес изменился или товар больше не опубликован.</p>
+<a class="button button-primary" href="{% url 'web:catalog' %}">Открыть каталог</a>
+</div>{% endblock %}

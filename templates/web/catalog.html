@@ -1,0 +1,76 @@
+{% extends 'web/base.html' %}
+{% block content %}
+<div class="page-intro catalog-intro">
+<div class="container">
+<nav class="breadcrumbs" aria-label="Хлебные крошки">
+<a href="{% url 'web:home' %}">Главная</a>
+<span aria-hidden="true">/</span>{% if current_category %}<a href="{% url 'web:catalog' %}">Каталог</a>
+<span aria-hidden="true">/</span>
+<span aria-current="page">{{ current_category.name }}</span>{% else %}<span aria-current="page">Каталог</span>{% endif %}</nav>
+<p class="overline">ОБОРУДОВАНИЕ</p>
+<h1>{% if current_category %}{{ current_category.name }}{% else %}Каталог товаров{% endif %}</h1>
+<p>{% if current_category and current_category.description %}{{ current_category.description }}{% else %}Найдите оборудование для отопления, охлаждения и обслуживания автомобиля.{% endif %}</p>
+</div>
+</div>
+<div class="container catalog-layout">
+<aside class="catalog-sidebar" aria-label="Фильтры каталога">
+<div class="sidebar-head">
+<h2>Категории</h2>
+</div>
+<nav class="category-nav" aria-label="Категории">
+<a href="{% url 'web:catalog' %}" {% if not current_category %}aria-current="page"{% endif %}>Все товары</a>{% for category in categories %}<a href="{% url 'web:category' category.slug %}" {% if current_category.pk == category.pk %}aria-current="page"{% endif %}>{{ category.name }}</a>{% endfor %}</nav>
+<details class="filter-details" open>
+<summary>Фильтры</summary>
+<form method="get" class="filter-form" action="{% if current_category %}{% url 'web:category' current_category.slug %}{% else %}{% url 'web:catalog' %}{% endif %}">
+<div class="field">
+<label for="filter-q">Поиск</label>
+<input id="filter-q" name="q" type="search" value="{{ filters.q }}" placeholder="Название или артикул" maxlength="100">
+</div>
+<div class="field">
+<label for="filter-brand">Бренд</label>
+<select id="filter-brand" name="brand">
+<option value="">Все бренды</option>{% for brand in brands %}<option value="{{ brand }}" {% if filters.brand == brand %}selected{% endif %}>{{ brand }}</option>{% endfor %}</select>
+</div>
+<div class="field">
+<span class="field-label">Цена, BYN</span>
+<div class="price-fields">
+<label for="filter-min">
+<span class="sr-only">Цена от</span>
+<input id="filter-min" type="number" name="price_min" value="{{ filters.price_min }}" min="0" step="0.01" placeholder="От">
+</label>
+<label for="filter-max">
+<span class="sr-only">Цена до</span>
+<input id="filter-max" type="number" name="price_max" value="{{ filters.price_max }}" min="0" step="0.01" placeholder="До">
+</label>
+</div>
+</div>
+<label class="checkbox-label">
+<input type="checkbox" name="in_stock" value="1" {% if filters.in_stock %}checked{% endif %}>
+<span>Только в наличии</span>
+</label>
+<div class="field">
+<label for="filter-sort">Сортировка</label>
+<select id="filter-sort" name="sort">
+<option value="newest" {% if filters.sort == 'newest' %}selected{% endif %}>Сначала новые</option>
+<option value="price_asc" {% if filters.sort == 'price_asc' %}selected{% endif %}>Цена: по возрастанию</option>
+<option value="price_desc" {% if filters.sort == 'price_desc' %}selected{% endif %}>Цена: по убыванию</option>
+<option value="name" {% if filters.sort == 'name' %}selected{% endif %}>По названию</option>
+</select>
+</div>
+<button class="button button-primary filter-submit" type="submit">Показать товары</button>
+<a class="filter-reset" href="{% if current_category %}{% url 'web:category' current_category.slug %}{% else %}{% url 'web:catalog' %}{% endif %}">Сбросить фильтры</a>
+</form>
+</details>
+</aside>
+<div class="catalog-results">
+<div class="results-toolbar">
+<span>Найдено: <strong>{{ page.paginator.count }}</strong>
+</span>
+<span>Цены указаны в BYN</span>
+</div>{% if page.object_list %}<div class="product-grid catalog-product-grid">{% for product in page %}{% include 'web/includes/product_card.html' %}{% endfor %}</div>{% else %}<div class="empty-state catalog-empty">
+<h2>Ничего не найдено</h2>
+<p>Попробуйте изменить запрос или сбросить фильтры.</p>
+<a class="button button-outline" href="{% if current_category %}{% url 'web:category' current_category.slug %}{% else %}{% url 'web:catalog' %}{% endif %}">Сбросить фильтры</a>
+</div>{% endif %}{% if page.paginator.num_pages > 1 %}<nav class="pagination" aria-label="Страницы каталога">{% if page.has_previous %}<a href="{{ query_prefix }}page={{ page.previous_page_number }}" rel="prev">Назад</a>{% endif %}<span>Страница {{ page.number }} из {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a href="{{ query_prefix }}page={{ page.next_page_number }}" rel="next">Далее</a>{% endif %}</nav>{% endif %}</div>
+</div>
+{% endblock %}
