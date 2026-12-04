@@ -10,7 +10,7 @@
 python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements-dev.txt
-docker run --name autoklimatby-local-db -e POSTGRES_DB=autoklimatby -e POSTGRES_USER=autoklimatby -e POSTGRES_PASSWORD=dev-only-password -p 127.0.0.1:55432:5432 -d postgres:16.11-alpine
+docker run --name autoklimatby-local-db -e POSTGRES_DB=autoklimatby -e POSTGRES_USER=autoklimatby -e POSTGRES_PASSWORD=dev-only-password -p 127.0.0.1:55432:5432 -d postgres:16.16-alpine
 export POSTGRES_HOST=127.0.0.1 POSTGRES_PORT=55432 POSTGRES_PASSWORD=dev-only-password
 export DJANGO_SETTINGS_MODULE=config.settings.test
 ruff check .
