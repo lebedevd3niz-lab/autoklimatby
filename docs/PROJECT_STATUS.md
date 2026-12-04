@@ -8,7 +8,7 @@
 
 ## Проверки
 
-Локально выполнены: `ruff check .` — без ошибок; `python manage.py check` — без ошибок; `makemigrations --check --dry-run` — новых миграций нет; `python manage.py test` на PostgreSQL 16 — 21 тест, все прошли. `docker compose config --quiet` прошёл. `docker compose build web` **заблокирован сертификатом TLS** в данном облачном окружении при обращении pip к PyPI из контейнера; это не подтверждает работоспособность образа на VPS. GitHub Actions ещё не запускался. Наличие файлов само по себе не означает работоспособность.
+Локально выполнены: `ruff check .` — без ошибок; `python manage.py check` — без ошибок; `makemigrations --check --dry-run` — новых миграций нет; `python manage.py test` на PostgreSQL 16 — 21 тест, все прошли. `docker compose config --quiet` прошёл. GitHub Actions на первом коммите Pull Request прошёл (установка, Ruff, проверки, 21 тест); после обновления Actions нужна повторная проверка. `docker compose build web` **заблокирован сертификатом TLS** в данном облачном окружении при обращении pip к PyPI из контейнера; это не подтверждает работоспособность образа на VPS. Наличие файлов само по себе не означает работоспособность.
 
 ## Пока не работает
 

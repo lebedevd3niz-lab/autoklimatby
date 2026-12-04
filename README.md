@@ -19,7 +19,19 @@ python manage.py makemigrations --check --dry-run
 python manage.py test
 ```
 
-`config.settings.test` допустим **только для автоматических тестов**. Для локального изучения Django Admin настройте `config.settings.development`, `DJANGO_SECRET_KEY` и `OTP_SECRET` локальными случайными значениями, запустите `python manage.py migrate`, `python manage.py bootstrap_roles`, `python manage.py create_owner`, затем `python manage.py runserver`. Публичный сайт пока отсутствует. Остановить тестовую БД: `docker stop autoklimatby-local-db`; повторно запустить: `docker start autoklimatby-local-db`.
+`config.settings.test` допустим **только для автоматических тестов**. Для локального изучения Django Admin переключите настройки и задайте свои случайные секреты:
+
+```bash
+export DJANGO_SETTINGS_MODULE=config.settings.development
+export DJANGO_SECRET_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
+export OTP_SECRET="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
+python manage.py migrate
+python manage.py bootstrap_roles
+python manage.py create_owner
+python manage.py runserver
+```
+
+Откройте `http://127.0.0.1:8000/admin/`. Публичный сайт пока отсутствует. Остановить тестовую БД: `docker stop autoklimatby-local-db`; повторно запустить: `docker start autoklimatby-local-db`.
 
 `compose.yaml`, `Caddyfile` и скрипты подготовлены, но развёртывание относится к этапу 5. Не запускайте на публичном VPS до завершения функций и проверки восстановления. Порядок и ограничения — в [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
