@@ -3,6 +3,7 @@
 from decimal import ROUND_HALF_UP, Decimal
 
 from django import forms
+from django.conf import settings
 from django.contrib import admin, messages
 from django.contrib.admin import helpers
 from django.core.exceptions import PermissionDenied, ValidationError
@@ -27,15 +28,29 @@ from .excel import (
 from .models import CatalogImportReport, Category, Product, ProductImage
 
 
+def validate_image_size(image):
+    if isinstance(image, UploadedFile) and image.size > settings.MAX_IMAGE_UPLOAD_BYTES:
+        limit_mb = settings.MAX_IMAGE_UPLOAD_BYTES // (1024 * 1024)
+        raise ValidationError(f"Фотография должна быть не больше {limit_mb} МБ.")
+    return image
+
+
+class CategoryForm(forms.ModelForm):
+    class Meta:
+        model = Category
+        fields = "__all__"
+
+    def clean_image(self):
+        return validate_image_size(self.cleaned_data.get("image"))
+
+
 class ImageInlineForm(forms.ModelForm):
     class Meta:
         model = ProductImage
         fields = "__all__"
 
     def clean_image(self):
-        image = self.cleaned_data.get("image")
-        if isinstance(image, UploadedFile) and image.size > 5 * 1024 * 1024:
-            raise ValidationError("Фотография должна быть не больше 5 МБ.")
+        image = validate_image_size(self.cleaned_data.get("image"))
         if isinstance(image, UploadedFile) and getattr(image, "image", None):
             if image.image.format not in {"JPEG", "PNG", "WEBP"}:
                 raise ValidationError("Загрузите JPEG, PNG или WebP.")
@@ -111,6 +126,7 @@ class BulkPriceForm(forms.Form):
 
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
+    form = CategoryForm
     list_display = ("name", "slug", "parent", "sort_order", "is_active")
     list_display_links = ("name",)
     list_editable = ("sort_order", "is_active")
