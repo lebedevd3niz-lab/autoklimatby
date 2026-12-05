@@ -3,7 +3,8 @@ from datetime import timedelta
 from django.contrib.auth.models import Group
 from django.core.exceptions import ValidationError
 from django.core.management import call_command
-from django.test import TestCase, override_settings
+from django.test import Client, TestCase, override_settings
+from django.urls import reverse
 from django.utils import timezone
 
 from apps.accounts.models import OTPChallenge, User
@@ -106,6 +107,22 @@ class OTPTests(TestCase):
 
 
 class RoleTests(TestCase):
+    @override_settings(SMS_BACKEND="disabled")
+    def test_owner_can_enter_admin_directly_without_sms(self):
+        phone = "+375291234567"
+        password = "strong-unique-password"
+        User.objects.create_superuser(phone, password)
+        client = Client(enforce_csrf_checks=True)
+        login_url = reverse("admin:login")
+        self.assertEqual(client.get(login_url).status_code, 200)
+        response = client.post(
+            login_url,
+            {"username": phone, "password": password},
+            HTTP_X_CSRFTOKEN=client.cookies["csrftoken"].value,
+        )
+        self.assertRedirects(response, reverse("admin:index"))
+        self.assertEqual(client.get(reverse("admin:index")).status_code, 200)
+
     def test_manager_has_no_user_permission_or_admin_access_to_user(self):
         call_command("bootstrap_roles", verbosity=0)
         call_command("bootstrap_roles", verbosity=0)
