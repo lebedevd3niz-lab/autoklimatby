@@ -64,6 +64,22 @@ class AccountFlowTests(TestCase):
         self.assertFalse(FakeSMSProvider.sent)
         self.assertFalse(OTPChallenge.objects.exists())
 
+    @override_settings(SMS_BACKEND="disabled")
+    def test_owner_can_enter_admin_with_password_when_sms_is_disabled(self):
+        password = "strong-unique-password"
+        User.objects.create_superuser(self.phone, password)
+        client = Client(enforce_csrf_checks=True)
+        login_url = reverse("admin:login")
+        self.assertEqual(client.get(login_url).status_code, 200)
+        response = client.post(
+            login_url,
+            {"username": self.phone, "password": password},
+            HTTP_X_CSRFTOKEN=client.cookies["csrftoken"].value,
+        )
+        self.assertRedirects(response, reverse("admin:index"))
+        self.assertEqual(client.get(reverse("admin:index")).status_code, 200)
+        self.assertFalse(FakeSMSProvider.sent)
+
 
 class TicketFlowTests(TestCase):
     @classmethod
