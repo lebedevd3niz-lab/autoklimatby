@@ -36,4 +36,4 @@ python manage.py runserver
 
 `compose.yaml`, `Caddyfile` и скрипты подготовлены, но развёртывание относится к этапу 5. Не запускайте на публичном VPS до завершения функций и проверки восстановления. Порядок и ограничения — в [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
-[Спецификация](docs/PROJECT_SPEC.md) · [Архитектура](docs/ARCHITECTURE.md) · [База данных](docs/DATABASE.md) · [План](docs/IMPLEMENTATION_PLAN.md) · [Безопасность](docs/SECURITY.md) · [Статус](docs/PROJECT_STATUS.md)
+[Спецификация](docs/PROJECT_SPEC.md) · [Архитектура](docs/ARCHITECTURE.md) · [База данных](docs/DATABASE.md) · [План](docs/IMPLEMENTATION_PLAN.md) · [План демо на Vercel](docs/VERCEL_DEMO_PLAN.md) · [Безопасность](docs/SECURITY.md) · [Статус](docs/PROJECT_STATUS.md)
