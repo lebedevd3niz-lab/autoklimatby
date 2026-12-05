@@ -1,0 +1,16 @@
+{% extends 'web/base.html' %}
+{% block content %}
+<section class="account-page container">
+  <p class="overline">ОБРАЩЕНИЯ</p>
+  <h1>Новое обращение</h1>
+  {% if product %}<p class="account-intro">Товар: {{ product.name }} · {{ product.sku }}</p>{% endif %}
+  <form class="account-form" method="post" novalidate>
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <label for="id_subject">Тема</label><input id="id_subject" name="subject" maxlength="200" required value="{{ form.subject.value|default:'' }}">{{ form.subject.errors }}
+    <label for="id_body">Сообщение</label><textarea id="id_body" name="body" maxlength="4000" rows="7" required>{{ form.body.value|default:'' }}</textarea>{{ form.body.errors }}
+    <button class="button button-primary" type="submit">Отправить обращение</button>
+  </form>
+  <p><a class="text-link" href="{% url 'tickets:list' %}">Мои обращения</a></p>
+</section>
+{% endblock %}
