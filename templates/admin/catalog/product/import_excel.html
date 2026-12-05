@@ -1,0 +1,55 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}
+  <div class="breadcrumbs"><a href="{% url 'admin:index' %}">Главная</a> › <a href="{% url 'admin:catalog_product_changelist' %}">Товары</a> › Импорт из Excel</div>
+{% endblock %}
+{% block content %}
+  <p>Сначала <a href="{% url 'admin:catalog_product_template_excel' %}">скачайте шаблон</a> и заполните лист «Товары». Категории создайте заранее в Admin. Повторный импорт обновляет товары по артикулу; фотографии добавляются отдельно в карточке товара.</p>
+  <form id="excel-import-form" method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    <fieldset class="module aligned">
+      <div class="form-row">
+        {{ form.file.errors }}
+        {{ form.file.label_tag }} {{ form.file }}
+        <div class="help">{{ form.file.help_text }}</div>
+      </div>
+      {{ form.expected_digest }}
+    </fieldset>
+    <div class="submit-row">
+      <button type="submit" name="mode" value="preview" id="excel-preview-button">Проверить файл</button>
+      <button type="submit" name="mode" value="apply" id="excel-apply-button" {% if not can_apply %}disabled{% endif %}>Применить импорт</button>
+    </div>
+  </form>
+  <div id="excel-import-result" aria-live="polite">{% include "admin/catalog/product/import_result.html" %}</div>
+  <p><a href="{% url 'admin:catalog_product_changelist' %}">Вернуться к товарам</a></p>
+  <script>
+    (() => {
+      const form = document.getElementById('excel-import-form');
+      const file = form.querySelector('input[type="file"]');
+      const digest = form.querySelector('[name="expected_digest"]');
+      const apply = document.getElementById('excel-apply-button');
+      const preview = document.getElementById('excel-preview-button');
+      const result = document.getElementById('excel-import-result');
+      file.addEventListener('change', () => { digest.value = ''; apply.disabled = true; result.textContent = ''; });
+      form.addEventListener('submit', async (event) => {
+        if (event.submitter !== preview) return;
+        event.preventDefault();
+        preview.disabled = true;
+        apply.disabled = true;
+        const data = new FormData(form);
+        data.set('mode', 'preview');
+        try {
+          const response = await fetch(form.action, {method: 'POST', body: data, headers: {'X-Requested-With': 'XMLHttpRequest'}});
+          if (!response.ok) throw new Error('Не удалось проверить файл. Обновите страницу и повторите попытку.');
+          const report = await response.json();
+          result.innerHTML = report.html;
+          digest.value = report.digest;
+          apply.disabled = !report.can_apply;
+        } catch (error) {
+          result.textContent = error.message;
+        } finally {
+          preview.disabled = false;
+        }
+      });
+    })();
+  </script>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% if error %}<p class="errornote" role="alert">{{ error }}</p>{% endif %}
+{% if plan %}
+  <h2>Отчёт проверки</h2>
+  <p>Строк к созданию: <strong>{{ plan.created_count }}</strong>. Строк к обновлению: <strong>{{ plan.updated_count }}</strong>. Ошибок: <strong>{{ plan.errors|length }}</strong>.</p>
+  {% if plan.errors %}
+    <p class="errornote" role="alert">Импорт заблокирован. Исправьте ошибки в файле и проверьте его снова; данные не изменены.</p>
+    <ul class="errorlist">
+      {% for problem in plan.errors|slice:":50" %}<li>Строка {{ problem.row }}, {{ problem.field }}: {{ problem.message }}</li>{% endfor %}
+    </ul>
+    {% if plan.errors|length > 50 %}<p>Показаны первые 50 ошибок.</p>{% endif %}
+  {% elif not plan.rows %}
+    <p>В файле нет товаров. Добавьте строки под заголовками.</p>
+  {% else %}
+    <p>Ошибок нет. Проверьте первые строки и нажмите «Применить импорт». {% if not can_apply %}Если страница обновилась, выберите тот же файл ещё раз.{% endif %}</p>
+    <table><thead><tr><th>Строка</th><th>Артикул</th><th>Название</th><th>Действие</th></tr></thead><tbody>
+      {% for row in plan.rows|slice:":10" %}<tr><td>{{ row.row }}</td><td>{{ row.sku }}</td><td>{{ row.name }}</td><td>{% if row.exists %}Обновить{% else %}Создать{% endif %}</td></tr>{% endfor %}
+    </tbody></table>
+    {% if plan.rows|length > 10 %}<p>Показаны первые 10 из {{ plan.rows|length }} товаров.</p>{% endif %}
+  {% endif %}
+{% endif %}

@@ -1,0 +1,11 @@
+{% extends "admin/change_list.html" %}
+{% load i18n %}
+
+{% block object-tools-items %}
+  {% if can_import_excel %}
+    <li><a href="{% url 'admin:catalog_product_template_excel' %}">Скачать шаблон Excel</a></li>
+    <li><a href="{% url 'admin:catalog_product_import_excel' %}">Импорт из Excel</a></li>
+  {% endif %}
+  {% if can_export_excel %}<li><a href="{% url 'admin:catalog_product_export_excel' %}">Экспорт в Excel</a></li>{% endif %}
+  {{ block.super }}
+{% endblock %}

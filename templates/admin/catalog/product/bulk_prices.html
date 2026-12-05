@@ -1,0 +1,19 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}
+  <div class="breadcrumbs"><a href="{% url 'admin:index' %}">Главная</a> › <a href="{% url 'admin:catalog_product_changelist' %}">Товары</a> › Изменить цены</div>
+{% endblock %}
+{% block content %}
+  <p>Выбрано товаров: <strong>{{ product_count }}</strong>. Изменение применяется ко всем сразу. Если у товара не указана цена, процентное изменение будет отменено целиком.</p>
+  <ul>{% for product in products %}<li>{{ product.sku }} · {{ product.name }} · {{ product.price|default_if_none:"цена не указана" }} BYN</li>{% endfor %}</ul>
+  {% if product_count > 10 %}<p>Показаны первые 10 товаров.</p>{% endif %}
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    {% for id in selected_ids %}<input type="hidden" name="_selected_action" value="{{ id }}">{% endfor %}
+    <input type="hidden" name="select_across" value="{{ select_across }}">
+    <input type="hidden" name="action" value="{{ action_name }}">
+    <input type="hidden" name="confirm_bulk_price" value="1">
+    <div class="submit-row"><button type="submit">Подтвердить изменение цен</button></div>
+  </form>
+  <p><a href="{% url 'admin:catalog_product_changelist' %}">Отмена</a></p>
+{% endblock %}

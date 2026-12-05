@@ -30,5 +30,12 @@ class Command(BaseCommand):
                 for permission in permissions
                 if permission.content_type.model in models[permission.content_type.app_label]
             ]
+            selected.extend(
+                Permission.objects.filter(
+                    content_type__app_label="catalog",
+                    content_type__model="catalogimportreport",
+                    codename="view_catalogimportreport",
+                )
+            )
             group.permissions.set(selected)
             self.stdout.write(self.style.SUCCESS(f"{name}: {len(selected)} разрешений"))
