@@ -57,17 +57,19 @@ class Product(models.Model):
     )
     name = models.CharField("Название", max_length=240)
     slug = models.SlugField("Адрес", max_length=260, unique=True, allow_unicode=True)
-    category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name="products")
+    category = models.ForeignKey(
+        Category, on_delete=models.PROTECT, related_name="products", verbose_name="Категория"
+    )
     brand = models.CharField("Бренд", max_length=120, blank=True)
     short_description = models.CharField("Краткое описание", max_length=500, blank=True)
     description = models.TextField("Описание", blank=True)
     price = models.DecimalField("Цена BYN", max_digits=12, decimal_places=2, null=True, blank=True)
     stock_quantity = models.PositiveIntegerField("Остаток", null=True, blank=True)
     specifications = models.JSONField("Характеристики", default=dict, blank=True)
-    status = models.CharField(max_length=9, choices=Status.choices, default=Status.DRAFT)
+    status = models.CharField("Статус", max_length=9, choices=Status.choices, default=Status.DRAFT)
     is_featured = models.BooleanField("Рекомендуемый", default=False)
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
+    created_at = models.DateTimeField("Создан", auto_now_add=True)
+    updated_at = models.DateTimeField("Обновлён", auto_now=True)
     archived_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
@@ -136,3 +138,24 @@ class ProductImage(models.Model):
 
     def __str__(self):
         return self.alt_text
+
+
+class CatalogImportReport(models.Model):
+    """A durable summary of a successful Excel import, without the workbook itself."""
+
+    created_at = models.DateTimeField("Время импорта", default=timezone.now)
+    uploaded_by = models.ForeignKey(
+        "accounts.User", on_delete=models.PROTECT, verbose_name="Сотрудник"
+    )
+    file_name = models.CharField("Имя файла", max_length=255)
+    file_sha256 = models.CharField("SHA-256 файла", max_length=64)
+    created_count = models.PositiveIntegerField("Создано товаров")
+    updated_count = models.PositiveIntegerField("Обновлено товаров")
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "Отчёт об импорте"
+        verbose_name_plural = "Отчёты об импорте"
+
+    def __str__(self):
+        return f"{self.file_name} · {self.created_at:%d.%m.%Y %H:%M}"
