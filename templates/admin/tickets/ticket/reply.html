@@ -1,0 +1,6 @@
+{% extends 'admin/base_site.html' %}
+{% block content %}
+<p><a href="{% url 'admin:tickets_ticket_change' ticket.pk %}">← {{ ticket.number }}</a></p>
+<p>Клиент: {{ ticket.customer.phone }} · Тема: {{ ticket.subject }}</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<div class="submit-row"><input type="submit" value="Сохранить ответ"></div></form>
+{% endblock %}

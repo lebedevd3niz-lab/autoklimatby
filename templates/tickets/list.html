@@ -1,0 +1,11 @@
+{% extends 'web/base.html' %}
+{% block content %}
+<section class="account-page account-page-wide container">
+  <p class="overline">ЛИЧНЫЙ КАБИНЕТ</p>
+  <h1>Мои обращения</h1>
+  <div class="account-actions"><a class="button button-primary" href="{% url 'tickets:new' %}">Новое обращение</a><a class="button button-outline" href="{% url 'accounts:cabinet' %}">В кабинет</a></div>
+  {% if tickets %}<div class="ticket-list">{% for ticket in tickets %}
+    <a class="ticket-row" href="{% url 'tickets:detail' ticket.public_id %}"><strong>{{ ticket.number }} · {{ ticket.subject }}</strong><span>{{ ticket.get_status_display }} · {{ ticket.updated_at|date:'d.m.Y H:i' }}</span></a>
+  {% endfor %}</div>{% else %}<p class="account-intro">Обращений пока нет.</p>{% endif %}
+</section>
+{% endblock %}

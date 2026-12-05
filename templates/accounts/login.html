@@ -1,0 +1,18 @@
+{% extends 'web/base.html' %}
+{% block content %}
+<section class="account-page container">
+  <p class="overline">ЛИЧНЫЙ КАБИНЕТ</p>
+  <h1>Вход по SMS</h1>
+  <p class="account-intro">Введите мобильный номер Беларуси. Мы отправим одноразовый код.</p>
+  {% if not sms_available %}<p class="form-alert" role="status">Вход по SMS пока недоступен: провайдер не подключён.</p>{% endif %}
+  <form class="account-form" method="post" novalidate>
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <label for="id_phone">Номер телефона</label>
+    <input id="id_phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+375 29 123 45 67" maxlength="32" value="{{ form.phone.value|default:'' }}" required aria-describedby="phone-help">
+    <small id="phone-help">Только мобильные номера Беларуси.</small>
+    {{ form.phone.errors }}
+    <button class="button button-primary" type="submit" {% if not sms_available %}disabled{% endif %}>Получить код</button>
+  </form>
+</section>
+{% endblock %}

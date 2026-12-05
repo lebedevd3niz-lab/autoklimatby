@@ -8,6 +8,8 @@ from apps.core.views import healthz
 urlpatterns = [
     path("healthz/", healthz, name="healthz"),
     path("admin/", admin.site.urls),
+    path("account/", include("apps.accounts.urls")),
+    path("tickets/", include("apps.tickets.urls")),
     path("", include("apps.web.urls")),
 ]
 

@@ -1,0 +1,16 @@
+{% extends 'web/base.html' %}
+{% block content %}
+<section class="account-page account-page-wide container">
+  <p class="overline">ОБРАЩЕНИЕ {{ ticket.number }}</p>
+  <h1>{{ ticket.subject }}</h1>
+  <p class="account-intro">Статус: {{ ticket.get_status_display }}{% if ticket.product %} · Товар: {{ ticket.product.name }}{% endif %}</p>
+  <div class="ticket-thread">{% for message in ticket.messages.all %}
+    <article class="ticket-message {% if message.sender.is_staff %}ticket-message-staff{% endif %}"><p class="ticket-message-meta">{% if message.sender.is_staff %}Менеджер{% else %}Вы{% endif %} · {{ message.created_at|date:'d.m.Y H:i' }}</p><div>{{ message.body|linebreaks }}</div></article>
+  {% endfor %}</div>
+  {% if ticket.status != 'closed' %}
+  <h2>Ответить</h2>
+  <form class="account-form" method="post" novalidate>{% csrf_token %}{{ form.non_field_errors }}<label for="id_body">Сообщение</label><textarea id="id_body" name="body" maxlength="4000" rows="6" required>{{ form.body.value|default:'' }}</textarea>{{ form.body.errors }}<button class="button button-primary" type="submit">Отправить ответ</button></form>
+  {% else %}<p class="account-intro">Обращение закрыто. Если вопрос остался, создайте новое.</p>{% endif %}
+  <p><a class="text-link" href="{% url 'tickets:list' %}">Все обращения</a></p>
+</section>
+{% endblock %}

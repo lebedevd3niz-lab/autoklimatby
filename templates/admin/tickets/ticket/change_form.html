@@ -1,0 +1,8 @@
+{% extends 'admin/change_form.html' %}
+{% block object-tools-items %}
+{% if original %}
+<li><a href="{% url 'admin:tickets_ticket_reply' original.pk %}">Ответить клиенту</a></li>
+<li><a href="{% url 'admin:tickets_ticket_status' original.pk %}">Изменить статус</a></li>
+{% endif %}
+{{ block.super }}
+{% endblock %}

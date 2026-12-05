@@ -291,6 +291,30 @@ em {
   color: var(--orange);
   font-size: 10px;
 }
+.account-status:hover { color: var(--orange); }
+.account-page { padding-block: clamp(54px, 8vw, 110px); max-width: 720px; min-height: 60vh; }
+.account-page-wide { max-width: 1000px; }
+.account-page h1 { margin: 12px 0 18px; font-size: clamp(36px, 5vw, 60px); line-height: 1.1; }
+.account-page h2 { margin: 46px 0 20px; font-size: 24px; }
+.account-intro { color: var(--muted); line-height: 1.7; }
+.form-alert { padding: 16px 18px; border: 1px solid var(--orange); border-radius: 8px; background: #2b1d17; }
+.account-form { display: grid; gap: 12px; margin: 32px 0; }
+.account-form label { font-weight: 750; }
+.account-form input, .account-form textarea { width: 100%; padding: 15px 16px; border: 1px solid #555b65; border-radius: 6px; background: var(--card); color: var(--text); }
+.account-form input:focus, .account-form textarea:focus { outline: 2px solid var(--orange); outline-offset: 2px; }
+.account-form small { color: var(--muted); }
+.account-form .button { justify-self: start; }
+.account-form .button:disabled { opacity: .5; cursor: not-allowed; }
+.account-form .errorlist { color: #ff9a90; margin: 0; padding-left: 20px; }
+.account-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 48px; }
+.ticket-list, .ticket-thread { display: grid; gap: 12px; margin: 25px 0 35px; }
+.ticket-row, .ticket-message { padding: 22px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+.ticket-row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.ticket-row:hover { border-color: var(--orange); }
+.ticket-row span, .ticket-message-meta { color: var(--muted); font-size: 13px; }
+.ticket-message-staff { border-left: 3px solid var(--orange); }
+.ticket-message-meta { margin: 0 0 12px; }
+@media (max-width: 600px) { .ticket-row { display: grid; } }
 .mobile-menu {
   display: none;
 }

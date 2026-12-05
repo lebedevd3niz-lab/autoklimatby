@@ -25,9 +25,9 @@
 <div>{% if item.price is not None %}<strong class="detail-price">{{ item.price|floatformat:2 }} <span>BYN</span>
 </strong>{% else %}<strong class="detail-price detail-price-request">Цена уточняется</strong>{% endif %}<p class="stock {% if item.stock_quantity == 0 %}stock-empty{% endif %}">{% if item.stock_quantity is None %}Наличие уточняется{% elif item.stock_quantity == 0 %}Нет в наличии{% else %}В наличии: {{ item.stock_quantity }} шт.{% endif %}</p>
 </div>
-<a class="button button-primary" href="{% url 'web:contacts' %}">Как связаться</a>
+<a class="button button-primary" href="{% url 'tickets:new' %}?product={{ item.pk }}">Задать вопрос</a>
 </div>
-<p class="detail-note">Онлайн-обращения появятся после подключения входа по SMS. Данные и цену лучше уточнять перед визитом.</p>
+<p class="detail-note">Для обращения потребуется вход по SMS. Отправка станет доступна после подключения SMS-провайдера. Данные и цену уточняйте перед визитом.</p>
 </div>
 </div>
 <div class="detail-content">
