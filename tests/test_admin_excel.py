@@ -22,7 +22,6 @@ from apps.catalog.excel import (
     apply_import,
     make_workbook,
     prepare_import,
-    preview_token,
 )
 from apps.catalog.models import CatalogImportReport, Category, Product, ProductImage
 
@@ -212,9 +211,10 @@ class ExcelAdminTests(TestCase):
         self.assertEqual(template.status_code, 200)
         self.assertIn("attachment", template["Content-Disposition"])
 
+        first_content = uploaded_workbook([self.row()]).read()
         preview = self.client.post(
             self.import_url,
-            {"file": uploaded_workbook([self.row()]), "mode": "preview"},
+            {"file": SimpleUploadedFile("products.xlsx", first_content), "mode": "preview"},
             HTTP_X_REQUESTED_WITH="XMLHttpRequest",
         )
         self.assertEqual(preview.status_code, 200)
@@ -224,7 +224,7 @@ class ExcelAdminTests(TestCase):
         applied = self.client.post(
             self.import_url,
             {
-                "file": uploaded_workbook([self.row()]),
+                "file": SimpleUploadedFile("products.xlsx", first_content),
                 "mode": "apply",
                 "expected_digest": digest,
             },
@@ -234,12 +234,17 @@ class ExcelAdminTests(TestCase):
         self.assertEqual(CatalogImportReport.objects.count(), 1)
         self.assertEqual(CatalogImportReport.objects.get().created_count, 1)
 
-        second = uploaded_workbook([self.row(price="140")])
-        new_digest = preview_token(prepare_import(second))
+        second_content = uploaded_workbook([self.row(price="140")]).read()
+        second_preview = self.client.post(
+            self.import_url,
+            {"file": SimpleUploadedFile("products.xlsx", second_content), "mode": "preview"},
+            HTTP_X_REQUESTED_WITH="XMLHttpRequest",
+        )
+        new_digest = second_preview.json()["digest"]
         applied = self.client.post(
             self.import_url,
             {
-                "file": uploaded_workbook([self.row(price="140")]),
+                "file": SimpleUploadedFile("products.xlsx", second_content),
                 "mode": "apply",
                 "expected_digest": new_digest,
             },
