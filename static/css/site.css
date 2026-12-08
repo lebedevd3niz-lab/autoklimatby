@@ -2094,15 +2094,17 @@ em {
     grid-template-columns: 1fr;
   }
   .product-card {
-    display: grid;
-    grid-template-columns: 38% 1fr;
+    display: block;
   }
   .product-card-media {
-    height: 100%;
-    aspect-ratio: auto;
+    aspect-ratio: 1.6;
+  }
+  .product-card-body {
+    min-width: 0;
   }
   .product-card h3 {
     min-height: 0;
+    overflow-wrap: anywhere;
   }
   .product-card-bottom {
     align-items: center;
