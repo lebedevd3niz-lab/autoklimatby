@@ -182,7 +182,7 @@ class PublicCatalogTests(TestCase):
                 "installation": "yes",
             },
         )
-        self.assertEqual(response.context["recommendation"]["title"], "Воздушный отопитель")
+        self.assertEqual(response.context["recommendation"]["title"], "Автономный отопитель")
         self.assertIn(product, response.context["recommendation"]["products"])
         self.assertIn("12V", " ".join(response.context["recommendation"]["notes"]))
 
