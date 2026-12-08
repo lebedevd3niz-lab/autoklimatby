@@ -28,6 +28,16 @@
 <p>Конкретный объём работ и условия уточняются при обращении в компанию.</p>
 </div>
 <div class="service-grid">
+{% if service_items %}
+{% for service in service_items %}
+<article class="service-tile">
+<span class="service-number">0{{ forloop.counter }}</span>
+<h3><a href="{% url 'web:product' service.slug %}">{{ service.name }}</a></h3>
+<p>{{ service.short_description }}</p>
+<a class="text-link" href="{% url 'web:product' service.slug %}">Подробнее ↗</a>
+</article>
+{% endfor %}
+{% else %}
 <article class="service-tile">
 <span class="service-icon" aria-hidden="true">
 <svg viewBox="0 0 64 64">
@@ -57,6 +67,7 @@
 <h3>Ремонт</h3>
 <p>Поиск причины неисправности и восстановление работоспособности оборудования.</p>
 </article>
+{% endif %}
 </div>
 </div>
 </section>

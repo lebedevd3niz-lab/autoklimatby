@@ -19,15 +19,15 @@
 <div class="detail-info">
 <p class="overline">{{ item.category.name }}</p>
 <h1>{{ item.name }}</h1>
-<p class="detail-sku">Артикул: {{ item.sku }}{% if item.brand %}<span>·</span> {{ item.brand }}{% endif %}</p>
+{% if item.sku|slice:':4' != 'YDX-' or item.brand %}<p class="detail-sku">{% if item.sku|slice:':4' != 'YDX-' %}Артикул: {{ item.sku }}{% if item.brand %}<span>·</span>{% endif %}{% endif %} {% if item.brand %}{{ item.brand }}{% endif %}</p>{% endif %}
 <p class="detail-short">{{ item.short_description|default:'Информация о товаре обновляется.' }}</p>
 <div class="detail-buy">
 <div>{% if item.price is not None %}<strong class="detail-price">{{ item.price|floatformat:2 }} <span>BYN</span>
-</strong>{% else %}<strong class="detail-price detail-price-request">Цена уточняется</strong>{% endif %}<p class="stock {% if item.stock_quantity == 0 %}stock-empty{% endif %}">{% if item.stock_quantity is None %}Наличие уточняется{% elif item.stock_quantity == 0 %}Нет в наличии{% else %}В наличии: {{ item.stock_quantity }} шт.{% endif %}</p>
+</strong>{% else %}<strong class="detail-price detail-price-request">{% if item.category.slug == 'uslugi' %}Стоимость уточняется{% else %}Цена уточняется{% endif %}</strong>{% endif %}{% if item.category.slug != 'uslugi' %}<p class="stock {% if item.stock_quantity == 0 %}stock-empty{% endif %}">{% if item.stock_quantity is None %}Наличие уточняется{% elif item.stock_quantity == 0 %}Нет в наличии{% else %}В наличии: {{ item.stock_quantity }} шт.{% endif %}</p>{% endif %}
 </div>
 <a class="button button-primary" href="{% url 'web:contacts' %}">Как связаться</a>
 </div>
-<p class="detail-note">Онлайн-обращения появятся после подключения входа по SMS. Данные и цену лучше уточнять перед визитом.</p>
+<p class="detail-note">Характеристики, наличие и стоимость уточните перед визитом. Подбор по сайту предварительный.</p>
 </div>
 </div>
 <div class="detail-content">
