@@ -22,6 +22,7 @@ urlpatterns = [
     path("catalog/category/<str:slug>/", views.category, name="category"),
     path("product/<str:slug>/", views.product, name="product"),
     path("services/", views.services, name="services"),
+    path("commercial-proposal/", views.commercial_proposal, name="commercial_proposal"),
     path("about/", views.about, name="about"),
     path("contacts/", views.contacts, name="contacts"),
     path("privacy/", views.privacy, name="privacy"),

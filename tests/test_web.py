@@ -1,9 +1,30 @@
 from decimal import Decimal
 
-from django.test import TestCase, override_settings
+from django.test import SimpleTestCase, TestCase, override_settings
 from django.urls import reverse
 
 from apps.catalog.models import Category, Product
+
+
+class CommercialProposalTests(SimpleTestCase):
+    def test_proposal_shows_official_rate_and_three_converted_prices(self):
+        response = self.client.get(reverse("web:commercial_proposal"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Коммерческое предложение")
+        self.assertContains(response, "(Заказ-наряд)")
+        self.assertEqual(
+            [(package["usd"], package["byn"]) for package in response.context["packages"]],
+            [(890, "2 700,08"), (1190, "3 610,22"), (1590, "4 823,74")],
+        )
+        self.assertContains(response, "08.12.2026")
+        self.assertContains(response, "1 USD = 3,0338 BYN")
+        self.assertContains(response, 'aria-current="page"')
+
+    @override_settings(PUBLIC_INDEXING_ENABLED=True)
+    def test_proposal_is_not_indexed_even_if_public_site_is_indexed(self):
+        response = self.client.get(reverse("web:commercial_proposal"))
+        self.assertContains(response, '<meta name="robots" content="noindex, nofollow, noarchive">')
+        self.assertEqual(response["X-Robots-Tag"], "noindex, nofollow, noarchive")
 
 
 class PublicCatalogTests(TestCase):

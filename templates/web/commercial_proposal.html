@@ -1,0 +1,56 @@
+{% extends 'web/base.html' %}
+{% block content %}
+<div class="page-intro proposal-intro">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="{% url 'web:home' %}">Главная</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Коммерческое предложение</span>
+    </nav>
+    <p class="overline">ПРОЕКТ АВТОКЛИМАТБАЙ</p>
+    <h1>Коммерческое<br>предложение <span class="proposal-title-note">(Заказ-наряд)</span></h1>
+    <p>Три варианта развития сайта-каталога. Выберите объём работ, который подходит для вашего запуска.</p>
+  </div>
+</div>
+
+<section class="section proposal-section" aria-labelledby="proposal-tiers-title">
+  <div class="container">
+    <div class="proposal-heading">
+      <div>
+        <p class="overline">ВАРИАНТЫ СОТРУДНИЧЕСТВА</p>
+        <h2 id="proposal-tiers-title">Три уровня.<br><span class="muted">Одна основа.</span></h2>
+      </div>
+      <p>Каждый следующий тариф включает возможности предыдущего и добавляет новые инструменты для работы с каталогом.</p>
+    </div>
+
+    <div class="proposal-grid">
+      {% for package in packages %}
+      <article class="proposal-card{% if forloop.counter == 2 %} proposal-card-featured{% endif %}">
+        <div class="proposal-card-top">
+          <span class="proposal-number">0{{ forloop.counter }}</span>
+        </div>
+        <h3>{{ package.name }}</h3>
+        <p class="proposal-lead">{{ package.lead }}</p>
+        <div class="proposal-price" aria-label="{{ package.byn }} белорусских рублей, {{ package.usd }} долларов США">
+          <strong>{{ package.byn }} <span>BYN</span></strong>
+          <small>({{ package.usd }} $)</small>
+        </div>
+        <p class="proposal-includes">В состав входит</p>
+        <ul class="proposal-features">
+          {% for feature in package.features %}<li>{{ feature }}</li>{% endfor %}
+        </ul>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="proposal-rate" role="note">
+      <div>
+        <span class="proposal-rate-label">КУРС ДЛЯ РАСЧЁТА</span>
+        <p>1 USD = {{ usd_rate }} BYN по официальному курсу Национального банка Республики Беларусь на {{ rate_date }}.</p>
+      </div>
+      <a href="{{ rate_source }}" target="_blank" rel="noopener noreferrer">Проверить курс НБРБ ↗</a>
+    </div>
+    <p class="proposal-disclaimer">Это предварительное коммерческое предложение по разработке сайта, а не цена товаров АвтоклиматБай. Состав и стоимость фиксируются в договоре. Домен, сервер, заполнение реальными товарами, SMS и обмен с 1С в тарифы не включены. Перед заключением договора сумму в BYN уточняют по актуальному курсу.</p>
+  </div>
+</section>
+{% endblock %}
