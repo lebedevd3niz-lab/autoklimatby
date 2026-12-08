@@ -1,0 +1,17 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}
+  <div class="breadcrumbs"><a href="{% url 'admin:index' %}">Главная</a> › <a href="{% url 'admin:catalog_product_changelist' %}">Товары</a> › Позиции из Яндекс Карт</div>
+{% endblock %}
+{% block content %}
+  <p>Источник: <a href="{{ source_url }}" rel="noopener noreferrer" target="_blank">карточка компании в Яндекс Картах</a>. Подготовлено 8 декабря 2026 года. Добавятся только отсутствующие записи: {{ new_count }}. Уже есть и не будут изменены: {{ existing_count }}.</p>
+  <p>Цены, остатки и фотографии не переносятся. Стоимость и наличие на сайте будут показаны как «уточняется». Совместимость оборудования нужно подтвердить у компании. Одна общая рекламная запись исключена.</p>
+  <h2>Оборудование</h2>
+  <ul>{% for sku, name, category, brand, description in products %}<li>{{ name }}</li>{% endfor %}</ul>
+  <h2>Услуги</h2>
+  <ul>{% for sku, name, description in services %}<li>{{ name }}</li>{% endfor %}</ul>
+  <form method="post">
+    {% csrf_token %}
+    <div class="submit-row"><button type="submit" {% if not new_count %}disabled{% endif %}>Добавить {{ new_count }} позиций</button></div>
+  </form>
+  <p><a href="{% url 'admin:catalog_product_changelist' %}">Вернуться к товарам</a></p>
+{% endblock %}

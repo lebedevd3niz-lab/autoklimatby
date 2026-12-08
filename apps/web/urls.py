@@ -19,6 +19,9 @@ def sitemap_if_enabled(request):
 urlpatterns = [
     path("", views.home, name="home"),
     path("catalog/", views.catalog, name="catalog"),
+    path("categories/", views.categories, name="categories"),
+    path("brands/", views.brands, name="brands"),
+    path("selection/", views.equipment_quiz, name="equipment_quiz"),
     path("catalog/category/<str:slug>/", views.category, name="category"),
     path("product/<str:slug>/", views.product, name="product"),
     path("services/", views.services, name="services"),

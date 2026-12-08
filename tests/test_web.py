@@ -1,8 +1,10 @@
 from decimal import Decimal
 
+from django.core.management import call_command
 from django.test import SimpleTestCase, TestCase, override_settings
 from django.urls import reverse
 
+from apps.accounts.models import User
 from apps.catalog.models import Category, Product
 
 
@@ -58,6 +60,7 @@ class PublicCatalogTests(TestCase):
             name="Архивный товар",
             slug="old-heater",
             category=cls.child,
+            brand="СкрытыйБренд",
             status=Product.Status.ARCHIVED,
         )
         cls.draft = Product.objects.create(
@@ -131,9 +134,19 @@ class PublicCatalogTests(TestCase):
         self.assertEqual(len(page_two.context["page"].object_list), 3)
 
     def test_public_pages_and_noindex(self):
-        for name in ("services", "about", "contacts", "privacy"):
+        for name in (
+            "services",
+            "about",
+            "contacts",
+            "privacy",
+            "categories",
+            "brands",
+            "equipment_quiz",
+        ):
             with self.subTest(name=name):
                 self.assertEqual(self.client.get(reverse(f"web:{name}")).status_code, 200)
+        self.assertContains(self.client.get(reverse("web:brands")), "ТестБренд")
+        self.assertNotContains(self.client.get(reverse("web:brands")), "СкрытыйБренд")
         response = self.client.get(reverse("web:home"))
         self.assertIn("noindex", response["X-Robots-Tag"])
         self.assertContains(response, 'rel="canonical"')
@@ -142,6 +155,65 @@ class PublicCatalogTests(TestCase):
         missing = self.client.get("/no-such-page/")
         self.assertEqual(missing.status_code, 404)
         self.assertContains(missing, "Страница не найдена", status_code=404)
+
+    def test_quiz_requires_eight_answers_and_suggests_published_category(self):
+        category = Category.objects.create(name="Воздушные отопители", slug="avtonomnye-otopiteli")
+        product = Product.objects.create(
+            sku="QUIZ-001",
+            name="Воздушный отопитель 12В",
+            slug="quiz-air-heater",
+            category=category,
+            status=Product.Status.PUBLISHED,
+        )
+        path = reverse("web:equipment_quiz")
+        self.assertEqual(len(self.client.get(path).context["form"].fields), 8)
+        incomplete = self.client.get(path, {"purpose": "cabin_heat"})
+        self.assertNotIn("recommendation", incomplete.context)
+        response = self.client.get(
+            path,
+            {
+                "purpose": "cabin_heat",
+                "vehicle": "car",
+                "power": "12v",
+                "engine_off": "yes",
+                "use_case": "parking",
+                "system": "no",
+                "priority": "comfort",
+                "installation": "yes",
+            },
+        )
+        self.assertEqual(response.context["recommendation"]["title"], "Автономный отопитель")
+        self.assertIn(product, response.context["recommendation"]["products"])
+        self.assertIn("12V", " ".join(response.context["recommendation"]["notes"]))
+
+    def test_curated_import_is_create_only_and_services_are_admin_managed(self):
+        call_command("import_yandex_catalog")
+        self.assertFalse(Product.objects.filter(sku="YDX-AIRPRO").exists())
+        call_command("import_yandex_catalog", apply=True)
+        self.assertEqual(Product.objects.filter(sku__startswith="YDX-").count(), 17)
+        self.assertEqual(
+            Product.objects.filter(sku__startswith="YDX-", price__isnull=True).count(), 17
+        )
+        service_page = self.client.get(reverse("web:services"))
+        self.assertContains(service_page, "Дезинфекция автокондиционеров")
+        product = Product.objects.get(sku="YDX-AIRPRO")
+        product.name = "Название из Admin"
+        product.save()
+        call_command("import_yandex_catalog", apply=True)
+        product.refresh_from_db()
+        self.assertEqual(product.name, "Название из Admin")
+        self.assertEqual(Product.objects.filter(sku__startswith="YDX-").count(), 17)
+
+    def test_curated_import_in_admin_requires_staff_and_post(self):
+        path = reverse("admin:catalog_product_import_yandex")
+        self.assertEqual(self.client.get(path).status_code, 302)
+        staff = User.objects.create_superuser("+375291234599", "local-test-password")
+        self.client.force_login(staff)
+        self.assertContains(self.client.get(path), "Добавить 17 позиций")
+        self.assertFalse(Product.objects.filter(sku="YDX-AIRPRO").exists())
+        self.assertEqual(self.client.post(path).status_code, 302)
+        self.assertTrue(Product.objects.filter(sku="YDX-AIRPRO").exists())
+        self.assertContains(self.client.get(path), "Добавить 0 позиций")
 
     @override_settings(PUBLIC_INDEXING_ENABLED=True)
     def test_sitemap_includes_only_public_content(self):

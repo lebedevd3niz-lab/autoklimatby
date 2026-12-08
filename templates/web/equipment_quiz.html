@@ -1,0 +1,55 @@
+{% extends 'web/base.html' %}
+{% block content %}
+<div class="page-intro quiz-intro">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="{% url 'web:home' %}">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Подбор</span></nav>
+    <p class="overline">ПОМОЩЬ С ВЫБОРОМ</p>
+    <h1>Подбор<br><em>оборудования</em></h1>
+    <p>Восемь коротких вопросов помогут сузить круг вариантов для отопления или охлаждения автомобиля.</p>
+  </div>
+</div>
+{% if recommendation %}
+<section class="section quiz-result" aria-labelledby="quiz-result-title">
+  <div class="container quiz-result-inner">
+    <p class="overline">ПРЕДВАРИТЕЛЬНЫЙ РЕЗУЛЬТАТ</p>
+    <h2 id="quiz-result-title">{{ recommendation.title }}</h2>
+    <p>{{ recommendation.explanation }}</p>
+    {% if recommendation.notes %}<ul class="quiz-notes">{% for note in recommendation.notes %}<li>{{ note }}</li>{% endfor %}</ul>{% endif %}
+    <p class="quiz-caution">Это направление для дальнейшего выбора, а не подтверждение совместимости с конкретным автомобилем. Ответы никуда не отправляются.</p>
+    {% if recommendation.products %}
+      <h3>Варианты из каталога</h3>
+      <div class="product-grid">{% for product in recommendation.products %}{% include 'web/includes/product_card.html' %}{% endfor %}</div>
+    {% else %}
+      <div class="quiz-empty">В опубликованном каталоге пока нет подходящих моделей. Посмотрите <a href="{% url 'web:services' %}">услуги</a> или <a href="{% url 'web:catalog' %}">весь каталог</a>.</div>
+    {% endif %}
+    <details class="quiz-answers"><summary>Ваши ответы</summary><dl>{% for question, answer in answers %}<div><dt>{{ question }}</dt><dd>{{ answer }}</dd></div>{% endfor %}</dl></details>
+  </div>
+</section>
+{% endif %}
+<section class="section quiz-section" aria-labelledby="quiz-form-title">
+  <div class="container quiz-layout">
+    <div class="quiz-side">
+      <p class="overline">8 ВОПРОСОВ</p>
+      <h2 id="quiz-form-title">Расскажите<br>о своей задаче</h2>
+      <p>Мы не запрашиваем телефон или личные данные. Результат зависит от ваших ответов и опубликованных позиций каталога.</p>
+    </div>
+    <form class="quiz-form" method="get" action="{% url 'web:equipment_quiz' %}" data-equipment-quiz novalidate>
+      {% if form.errors %}<p class="quiz-form-error" role="alert">Ответьте на все восемь вопросов, чтобы получить результат.</p>{% endif %}
+      {% for field in form %}
+        <fieldset class="quiz-step" data-quiz-step>
+          <legend><span>0{{ forloop.counter }} / 08</span>{{ field.label }}</legend>
+          <div class="quiz-options">{{ field }}</div>
+          {% if field.errors %}<p class="quiz-field-error">{{ field.errors|striptags }}</p>{% endif %}
+          <p class="quiz-field-error" data-quiz-error hidden>Выберите один вариант.</p>
+        </fieldset>
+      {% endfor %}
+      <div class="quiz-controls">
+        <button class="button button-outline" type="button" data-quiz-prev hidden>Назад</button>
+        <button class="button button-primary" type="button" data-quiz-next hidden>Следующий вопрос</button>
+        <button class="button button-primary" type="submit" data-quiz-submit>Показать результат</button>
+      </div>
+      <p class="quiz-progress" aria-live="polite" data-quiz-progress>Все восемь вопросов показаны ниже.</p>
+    </form>
+  </div>
+</section>
+{% endblock %}

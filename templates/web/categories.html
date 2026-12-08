@@ -1,0 +1,32 @@
+{% extends 'web/base.html' %}
+{% load static %}
+{% block content %}
+<div class="page-intro">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="{% url 'web:home' %}">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Категории</span></nav>
+    <p class="overline">НАВИГАЦИЯ ПО КАТАЛОГУ</p>
+    <h1>Выберите<br><em>направление</em></h1>
+    <p>Оборудование и услуги сгруппированы по задачам. Откройте раздел, чтобы увидеть доступные позиции.</p>
+  </div>
+</div>
+<section class="section" aria-labelledby="categories-page-title">
+  <div class="container">
+    <div class="section-heading"><div><p class="overline">РАЗДЕЛЫ</p><h2 id="categories-page-title">Категории каталога</h2></div></div>
+    {% if categories %}
+      <div class="category-grid category-page-grid">
+        {% for category in categories %}
+          <a class="category-card" href="{% url 'web:category' category.slug %}">
+            {% if category.image %}<img src="{{ category.image.url }}" alt="" loading="lazy">{% endif %}
+            <span class="category-overlay"></span>
+            <span class="category-index">0{{ forloop.counter }}</span>
+            <span class="category-name">{{ category.name }}</span>
+            <span class="category-link">Открыть раздел</span>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state"><h3>Разделы готовятся</h3><p>Категории появятся здесь после публикации в Admin.</p></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

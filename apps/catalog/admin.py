@@ -1,6 +1,7 @@
 """Catalogue editing for staff without database or command-line work."""
 
 from decimal import ROUND_HALF_UP, Decimal
+from io import StringIO
 
 from django import forms
 from django.conf import settings
@@ -8,6 +9,7 @@ from django.contrib import admin, messages
 from django.contrib.admin import helpers
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.files.uploadedfile import UploadedFile
+from django.core.management import call_command
 from django.db import IntegrityError, transaction
 from django.forms.models import BaseInlineFormSet
 from django.http import HttpResponse, JsonResponse
@@ -26,6 +28,9 @@ from .excel import (
     preview_token_matches,
 )
 from .models import CatalogImportReport, Category, Product, ProductImage
+from .yandex_catalog import PRODUCTS as YANDEX_PRODUCTS
+from .yandex_catalog import SERVICES as YANDEX_SERVICES
+from .yandex_catalog import SOURCE_URL as YANDEX_SOURCE_URL
 
 
 def validate_image_size(image):
@@ -219,11 +224,19 @@ class ProductAdmin(admin.ModelAdmin):
             "can_import_excel": self.has_add_permission(request)
             and self.has_change_permission(request),
             "can_export_excel": self.has_view_or_change_permission(request),
+            "can_import_yandex": request.user.has_perms(
+                ("catalog.add_category", "catalog.add_product")
+            ),
         }
         return super().changelist_view(request, extra_context=extra_context)
 
     def get_urls(self):
         own_urls = [
+            path(
+                "import-yandex/",
+                self.admin_site.admin_view(self.import_yandex_view),
+                name="catalog_product_import_yandex",
+            ),
             path(
                 "import-excel/",
                 self.admin_site.admin_view(self.import_excel_view),
@@ -241,6 +254,34 @@ class ProductAdmin(admin.ModelAdmin):
             ),
         ]
         return own_urls + super().get_urls()
+
+    def import_yandex_view(self, request):
+        if not request.user.has_perms(("catalog.add_category", "catalog.add_product")):
+            raise PermissionDenied
+        rows = [*YANDEX_PRODUCTS, *YANDEX_SERVICES]
+        existing = set(
+            Product.objects.filter(sku__in=[row[0] for row in rows]).values_list("sku", flat=True)
+        )
+        if request.method == "POST":
+            call_command("import_yandex_catalog", apply=True, stdout=StringIO())
+            self.message_user(
+                request,
+                f"Добавлено до {len(rows) - len(existing)} позиций. Проверьте товары и услуги.",
+                messages.SUCCESS,
+            )
+            return redirect(reverse("admin:catalog_product_changelist"))
+        if request.method != "GET":
+            raise PermissionDenied
+        context = {
+            **self.admin_site.each_context(request),
+            "title": "Позиции из Яндекс Карт",
+            "source_url": YANDEX_SOURCE_URL,
+            "products": YANDEX_PRODUCTS,
+            "services": YANDEX_SERVICES,
+            "new_count": len(rows) - len(existing),
+            "existing_count": len(existing),
+        }
+        return render(request, "admin/catalog/product/import_yandex.html", context)
 
     def _excel_response(self, products, filename, *, template=False):
         response = HttpResponse(

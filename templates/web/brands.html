@@ -1,0 +1,23 @@
+{% extends 'web/base.html' %}
+{% block content %}
+<div class="page-intro">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="{% url 'web:home' %}">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Бренды</span></nav>
+    <p class="overline">ПРОИЗВОДИТЕЛИ</p>
+    <h1>Бренды<br><em>в каталоге</em></h1>
+    <p>Показаны только бренды опубликованных товаров. Состав каталога обновляется через Admin.</p>
+  </div>
+</div>
+<section class="section" aria-labelledby="brands-title">
+  <div class="container">
+    <div class="section-heading"><div><p class="overline">ОБОРУДОВАНИЕ</p><h2 id="brands-title">Выберите бренд</h2></div></div>
+    {% if brands %}
+      <div class="brand-grid">
+        {% for brand in brands %}<a class="brand-tile" href="{% url 'web:catalog' %}?brand={{ brand|urlencode }}"><span class="brand-index">0{{ forloop.counter }}</span><strong>{{ brand }}</strong><span>Смотреть товары ↗</span></a>{% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state"><h3>Бренды появятся здесь</h3><p>Опубликуйте товары с указанным брендом в Admin.</p></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

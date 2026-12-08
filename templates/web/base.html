@@ -39,7 +39,10 @@
       </a>
       <nav class="desktop-nav" aria-label="Основная навигация">
         <a href="{% url 'web:catalog' %}" {% if request.resolver_match.url_name == 'catalog' or request.resolver_match.url_name == 'category' or request.resolver_match.url_name == 'product' %}aria-current="page"{% endif %}>Каталог</a>
+        <a href="{% url 'web:categories' %}" {% if request.resolver_match.url_name == 'categories' %}aria-current="page"{% endif %}>Категории</a>
+        <a href="{% url 'web:brands' %}" {% if request.resolver_match.url_name == 'brands' %}aria-current="page"{% endif %}>Бренды</a>
         <a href="{% url 'web:services' %}" {% if request.resolver_match.url_name == 'services' %}aria-current="page"{% endif %}>Услуги</a>
+        <a href="{% url 'web:equipment_quiz' %}" {% if request.resolver_match.url_name == 'equipment_quiz' %}aria-current="page"{% endif %}>Подбор</a>
         <a href="{% url 'web:commercial_proposal' %}" {% if request.resolver_match.url_name == 'commercial_proposal' %}aria-current="page"{% endif %}>Коммерческое предложение</a>
         <a href="{% url 'web:about' %}" {% if request.resolver_match.url_name == 'about' %}aria-current="page"{% endif %}>О компании</a>
         <a href="{% url 'web:contacts' %}" {% if request.resolver_match.url_name == 'contacts' %}aria-current="page"{% endif %}>Контакты</a>
@@ -81,7 +84,10 @@
 </summary>
         <nav aria-label="Мобильная навигация">
           <a href="{% url 'web:catalog' %}">Каталог</a>
+<a href="{% url 'web:categories' %}" {% if request.resolver_match.url_name == 'categories' %}aria-current="page"{% endif %}>Категории</a>
+<a href="{% url 'web:brands' %}" {% if request.resolver_match.url_name == 'brands' %}aria-current="page"{% endif %}>Бренды</a>
 <a href="{% url 'web:services' %}">Услуги</a>
+<a href="{% url 'web:equipment_quiz' %}" {% if request.resolver_match.url_name == 'equipment_quiz' %}aria-current="page"{% endif %}>Подбор</a>
 <a href="{% url 'web:commercial_proposal' %}" {% if request.resolver_match.url_name == 'commercial_proposal' %}aria-current="page"{% endif %}>Коммерческое предложение</a>
 <a href="{% url 'web:about' %}">О компании</a>
 <a href="{% url 'web:contacts' %}">Контакты</a>
@@ -119,7 +125,10 @@
       <nav aria-label="Навигация в подвале">
 <strong>Разделы</strong>
 <a href="{% url 'web:catalog' %}">Каталог</a>
+<a href="{% url 'web:categories' %}">Категории</a>
+<a href="{% url 'web:brands' %}">Бренды</a>
 <a href="{% url 'web:services' %}">Услуги</a>
+<a href="{% url 'web:equipment_quiz' %}">Подбор</a>
 <a href="{% url 'web:commercial_proposal' %}">Коммерческое предложение</a>
 <a href="{% url 'web:about' %}">О компании</a>
 <a href="{% url 'web:contacts' %}">Контакты</a>

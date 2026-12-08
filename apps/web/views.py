@@ -11,6 +11,8 @@ from django.urls import reverse
 
 from apps.catalog.models import Category, Product, ProductImage
 
+from .quiz import EquipmentQuizForm, recommend_equipment
+
 
 def visible_category_ids() -> set[int]:
     """A hidden ancestor hides its entire subtree, regardless of depth."""
@@ -162,6 +164,57 @@ def catalog(request):
     return render(request, "web/catalog.html", context)
 
 
+def categories(request):
+    available = Category.objects.filter(pk__in=visible_category_ids(), parent__isnull=True)
+    context = _base_context(
+        request,
+        title="Категории оборудования — АвтоклиматБай",
+        description="Разделы каталога автомобильного климатического оборудования.",
+    )
+    context["categories"] = available
+    return render(request, "web/categories.html", context)
+
+
+def brands(request):
+    names = (
+        public_products()
+        .exclude(brand="")
+        .order_by("brand")
+        .values_list("brand", flat=True)
+        .distinct()
+    )
+    context = _base_context(
+        request,
+        title="Бренды оборудования — АвтоклиматБай",
+        description="Производители оборудования в каталоге АвтоклиматБай.",
+    )
+    context["brands"] = names
+    return render(request, "web/brands.html", context)
+
+
+def equipment_quiz(request):
+    form = EquipmentQuizForm(request.GET or None)
+    context = _base_context(
+        request,
+        title="Подбор оборудования — АвтоклиматБай",
+        description="Ответьте на восемь вопросов и получите направление для подбора оборудования.",
+    )
+    context["form"] = form
+    if request.GET and form.is_valid():
+        recommendation = recommend_equipment(form.cleaned_data)
+        recommendation["products"] = list(
+            public_products()
+            .filter(category__slug__in=recommendation["category_slugs"])
+            .order_by("name")[:3]
+        )
+        context["recommendation"] = recommendation
+        context["answers"] = [
+            (field.label, dict(field.choices)[form.cleaned_data[name]])
+            for name, field in form.fields.items()
+        ]
+    return render(request, "web/equipment_quiz.html", context)
+
+
 def category(request, slug):
     selected = get_object_or_404(Category, slug=slug, pk__in=visible_category_ids())
     context = _base_context(
@@ -188,17 +241,13 @@ def product(request, slug):
 
 
 def services(request):
-    return render(
+    context = _base_context(
         request,
-        "web/services.html",
-        _base_context(
-            request,
-            title="Услуги — АвтоклиматБай",
-            description=(
-                "Установка, обслуживание и ремонт автомобильного климатического оборудования."
-            ),
-        ),
+        title="Услуги — АвтоклиматБай",
+        description="Установка, обслуживание и ремонт автомобильного климатического оборудования.",
     )
+    context["service_items"] = public_products().filter(category__slug="uslugi").order_by("name")
+    return render(request, "web/services.html", context)
 
 
 def commercial_proposal(request):
@@ -236,7 +285,7 @@ def commercial_proposal(request):
             "features": (
                 "Всё из тарифа «Развитие»",
                 "Сравнение характеристик товаров",
-                "Подбор оборудования по заданным параметрам",
+                "Квиз из восьми вопросов с предварительной рекомендацией",
                 "Блоки для акций и тематических подборок",
                 "Подключение веб-аналитики к аккаунту заказчика",
             ),
