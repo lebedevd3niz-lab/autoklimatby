@@ -828,6 +828,174 @@ em {
   font-size: 18px;
   margin-bottom: 0;
 }
+.proposal-intro {
+  background:
+    radial-gradient(circle at 82% 26%, #432917 0, transparent 38%),
+    linear-gradient(120deg, #121418, #0c0d10 72%);
+}
+.proposal-intro h1 {
+  max-width: 1080px;
+}
+.proposal-title-note {
+  display: inline-block;
+  color: var(--orange);
+  font-size: 0.48em;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+.proposal-section {
+  background: #101115;
+}
+.proposal-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 48px;
+  margin-bottom: 42px;
+}
+.proposal-heading .overline {
+  margin-bottom: 17px;
+}
+.proposal-heading h2 {
+  margin-bottom: 0;
+}
+.proposal-heading > p {
+  max-width: 360px;
+  margin-bottom: 7px;
+  color: #a7abb4;
+}
+.proposal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.proposal-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(26px, 2.4vw, 38px);
+  background: #191b20;
+  border: 1px solid #34373e;
+  border-radius: var(--radius);
+}
+.proposal-card-featured {
+  background: linear-gradient(150deg, #2b211b, #191b20 43%);
+  border-color: #9c542b;
+}
+.proposal-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 23px;
+  margin-bottom: 34px;
+}
+.proposal-number {
+  color: var(--orange);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+.proposal-card h3 {
+  font-size: clamp(25px, 2.3vw, 32px);
+  margin-bottom: 14px;
+}
+.proposal-lead {
+  min-height: 75px;
+  color: #b0b4bc;
+  margin-bottom: 27px;
+}
+.proposal-price {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-block: 20px 25px;
+  border-top: 1px solid #383b43;
+  border-bottom: 1px solid #383b43;
+}
+.proposal-price strong {
+  color: var(--text);
+  font-size: clamp(31px, 3vw, 46px);
+  line-height: 1.12;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+.proposal-price strong span {
+  font-size: 0.38em;
+  font-weight: 750;
+  letter-spacing: 0;
+}
+.proposal-price small {
+  color: var(--orange);
+  font-size: 18px;
+  font-weight: 700;
+}
+.proposal-includes {
+  margin: 29px 0 17px;
+  color: #f0f0f2;
+  font-size: 14px;
+  font-weight: 800;
+}
+.proposal-features {
+  display: grid;
+  gap: 16px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.proposal-features li {
+  position: relative;
+  padding-left: 24px;
+  color: #bfc2c9;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.proposal-features li::before {
+  content: "";
+  position: absolute;
+  top: 0.55em;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+.proposal-rate {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-top: 28px;
+  padding: 24px 28px;
+  background: #181a1f;
+  border: 1px solid #34373e;
+  border-radius: var(--radius);
+}
+.proposal-rate-label {
+  color: var(--orange);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+.proposal-rate p {
+  margin: 7px 0 0;
+  color: #c2c5cb;
+  font-size: 14px;
+}
+.proposal-rate a {
+  flex-shrink: 0;
+  color: var(--orange);
+  font-size: 14px;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.proposal-disclaimer {
+  max-width: 960px;
+  margin: 25px 0 0;
+  color: #898e98;
+  font-size: 13px;
+  line-height: 1.7;
+}
 .breadcrumbs {
   display: flex;
   align-items: center;
@@ -1340,6 +1508,28 @@ em {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+@media (min-width: 901px) and (max-width: 1100px) {
+  .desktop-nav {
+    gap: 12px;
+  }
+  .desktop-nav a {
+    font-size: 13px;
+  }
+  .account-status {
+    display: none;
+  }
+}
+@media (max-width: 1100px) {
+  .proposal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .proposal-card:last-child {
+    grid-column: 1 / -1;
+  }
+  .proposal-lead {
+    min-height: 0;
+  }
+}
 @media (max-width: 900px) {
   .desktop-nav,
   .header-actions {
@@ -1465,6 +1655,28 @@ em {
   }
   .header-inner {
     min-height: 70px;
+  }
+  .proposal-intro h1 {
+    font-size: clamp(40px, 10vw, 60px);
+  }
+  .proposal-heading {
+    display: block;
+  }
+  .proposal-heading > p {
+    margin-top: 22px;
+  }
+  .proposal-grid {
+    grid-template-columns: 1fr;
+  }
+  .proposal-card:last-child {
+    grid-column: auto;
+  }
+  .proposal-card-top {
+    margin-bottom: 25px;
+  }
+  .proposal-rate {
+    align-items: start;
+    flex-direction: column;
   }
   .hero {
     min-height: 620px;

@@ -1,6 +1,6 @@
 """Read-only public pages. Catalog data always comes from PostgreSQL."""
 
-from decimal import Decimal, InvalidOperation
+from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 
 from django.conf import settings
 from django.core.paginator import Paginator
@@ -199,6 +199,70 @@ def services(request):
             ),
         ),
     )
+
+
+def commercial_proposal(request):
+    # A dated quote stays reproducible even when the official daily rate changes.
+    usd_rate = Decimal("3.0338")
+    packages = (
+        {
+            "name": "Базовый",
+            "usd": 890,
+            "lead": "Сайт-каталог и самостоятельное управление товарами.",
+            "features": (
+                "Главная, каталог, карточки товаров, услуги и страницы компании",
+                "Поиск и фильтры по каталогу",
+                "Админ-панель для товаров, категорий и фотографий",
+                "Импорт и экспорт Excel с проверкой файла до записи",
+                "Адаптивный тёмный интерфейс и инструкция по работе с каталогом",
+            ),
+        },
+        {
+            "name": "Развитие",
+            "usd": 1190,
+            "lead": "Подготовка каталога к запуску с согласованным содержимым.",
+            "features": (
+                "Всё из тарифа «Базовый»",
+                "Расширенные описания товаров и страниц услуг на материалах заказчика",
+                "Размещение на согласованном VPS с HTTPS",
+                "Резервное копирование и проверка восстановления",
+                "Подготовка страниц к индексации после согласования содержания",
+            ),
+        },
+        {
+            "name": "Максимум",
+            "usd": 1590,
+            "lead": "Дополнительные инструменты для выбора оборудования и развития каталога.",
+            "features": (
+                "Всё из тарифа «Развитие»",
+                "Сравнение характеристик товаров",
+                "Подбор оборудования по заданным параметрам",
+                "Блоки для акций и тематических подборок",
+                "Подключение веб-аналитики к аккаунту заказчика",
+            ),
+        },
+    )
+    for package in packages:
+        amount = (Decimal(package["usd"]) * usd_rate).quantize(
+            Decimal("0.01"), rounding=ROUND_HALF_UP
+        )
+        package["byn"] = f"{amount:,.2f}".replace(",", " ").replace(".", ",")
+    context = _base_context(
+        request,
+        title="Коммерческое предложение — АвтоклиматБай",
+        description="Три варианта разработки сайта-каталога АвтоклиматБай.",
+    )
+    context.update(
+        packages=packages,
+        usd_rate="3,0338",
+        rate_date="08.12.2026",
+        rate_source="https://api.nbrb.by/exrates/rates/USD?parammode=2&ondate=2026-12-08",
+        indexing_enabled=False,
+        is_preview=False,
+    )
+    response = render(request, "web/commercial_proposal.html", context)
+    response["X-Robots-Tag"] = "noindex, nofollow, noarchive"
+    return response
 
 
 def about(request):
