@@ -44,6 +44,11 @@ class CategoryForm(forms.ModelForm):
     class Meta:
         model = Category
         fields = "__all__"
+        help_texts = {
+            "name": "Название раздела, которое увидят посетители сайта.",
+            "slug": "Адрес раздела. Подставляется из названия; после публикации лучше не менять.",
+            "is_active": "Если выключить, категория и её товары исчезнут с сайта.",
+        }
 
     def clean_image(self):
         return validate_image_size(self.cleaned_data.get("image"))
@@ -53,6 +58,13 @@ class ImageInlineForm(forms.ModelForm):
     class Meta:
         model = ProductImage
         fields = "__all__"
+        help_texts = {
+            "alt_text": (
+                "Коротко опишите, что видно на фото. "
+                "Это помогает посетителям с экранным диктором."
+            ),
+            "is_primary": "Отметьте только одну фотографию как главную.",
+        }
 
     def clean_image(self):
         image = validate_image_size(self.cleaned_data.get("image"))
@@ -129,9 +141,24 @@ class BulkPriceForm(forms.Form):
         return data
 
 
+class ProductForm(forms.ModelForm):
+    class Meta:
+        model = Product
+        fields = "__all__"
+        help_texts = {
+            "sku": "Уникальный артикул. При импорте Excel по нему находят товар для обновления.",
+            "slug": "Адрес карточки. Подставляется из названия; после публикации лучше не менять.",
+            "price": "Цена в BYN. Оставьте пустым, если цена ещё не подтверждена.",
+            "stock_quantity": "Пусто — наличие неизвестно; 0 — товара нет в наличии.",
+            "status": "Начните с «Черновик». «Опубликован» покажет товар на сайте.",
+            "short_description": "Короткий текст на карточке товара и в результатах подбора.",
+        }
+
+
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
     form = CategoryForm
+    change_form_template = "admin/catalog/category/change_form.html"
     list_display = ("name", "slug", "parent", "sort_order", "is_active")
     list_display_links = ("name",)
     list_editable = ("sort_order", "is_active")
@@ -141,7 +168,16 @@ class CategoryAdmin(admin.ModelAdmin):
     autocomplete_fields = ("parent",)
     ordering = ("sort_order", "name")
     fieldsets = (
-        ("Категория", {"fields": ("name", "slug", "parent", "description")}),
+        (
+            "Категория",
+            {
+                "description": (
+                    "Начните с названия. Адрес подставится автоматически; "
+                    "родителя можно не выбирать."
+                ),
+                "fields": ("name", "slug", "parent", "description"),
+            },
+        ),
         ("Оформление", {"fields": ("image", "sort_order", "is_active")}),
     )
 
@@ -169,7 +205,9 @@ class ProductImageInline(admin.TabularInline):
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
+    form = ProductForm
     change_list_template = "admin/catalog/product/change_list.html"
+    change_form_template = "admin/catalog/product/change_form.html"
     list_display = (
         "thumbnail",
         "sku",
@@ -192,8 +230,26 @@ class ProductAdmin(admin.ModelAdmin):
     prepopulated_fields = {"slug": ("name",)}
     readonly_fields = ("created_at", "updated_at")
     fieldsets = (
-        ("Главное", {"fields": ("sku", "name", "slug", "category", "status")}),
-        ("Цена и наличие", {"fields": ("price", "stock_quantity")}),
+        (
+            "Главное",
+            {
+                "description": (
+                    "Для первого сохранения выберите «Черновик». "
+                    "После проверки откройте товар снова и опубликуйте."
+                ),
+                "fields": ("sku", "name", "slug", "category", "status"),
+            },
+        ),
+        (
+            "Цена и наличие",
+            {
+                "description": (
+                    "Неподтверждённые значения оставьте пустыми, "
+                    "чтобы сайт показал «уточняется»."
+                ),
+                "fields": ("price", "stock_quantity"),
+            },
+        ),
         ("Описание", {"fields": ("brand", "short_description", "description", "is_featured")}),
         (
             "Для интеграции и истории",

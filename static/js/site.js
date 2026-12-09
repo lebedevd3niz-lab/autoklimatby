@@ -1,3 +1,14 @@
+document.documentElement.classList.add("js-enabled");
+
+const backToTop = document.querySelector("[data-back-to-top]");
+if (backToTop) {
+  const updateBackToTop = () => {
+    backToTop.classList.toggle("is-visible", window.scrollY > 420);
+  };
+  window.addEventListener("scroll", updateBackToTop, { passive: true });
+  updateBackToTop();
+}
+
 document.querySelectorAll("[data-gallery-src]").forEach((button) => {
   button.addEventListener("click", () => {
     const main = document.querySelector("#detail-image");

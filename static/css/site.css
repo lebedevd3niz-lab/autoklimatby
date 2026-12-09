@@ -112,6 +112,41 @@ em {
   width: min(calc(100% - var(--gutter) * 2), var(--container));
   margin-inline: auto;
 }
+.back-to-top {
+  position: fixed;
+  z-index: 40;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--orange);
+  border-radius: 50%;
+  background: #1b1d22;
+  color: var(--orange);
+  box-shadow: 0 8px 26px #0009;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.back-to-top svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.back-to-top:hover {
+  background: var(--orange);
+  color: #141414;
+  transform: translateY(-3px);
+}
+.js-enabled .back-to-top:not(.is-visible) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
 .section {
   padding-block: var(--section);
 }

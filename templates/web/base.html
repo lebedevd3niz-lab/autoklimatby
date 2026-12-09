@@ -19,7 +19,7 @@
   <script defer src="{% static 'js/site.js' %}">
 </script>
 </head>
-<body>
+<body id="page-top">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
   {% if is_preview %}<div class="preview-notice" role="status">Предпросмотр · товары и цены в демонстрационной базе не являются предложением компании</div>{% endif %}
   <header class="site-header">
@@ -145,5 +145,8 @@
 <span>Сделано с вниманием к деталям</span>
 </div>
   </footer>
+  <a class="back-to-top" href="#page-top" aria-label="Вернуться наверх" title="Наверх" data-back-to-top>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 14 7-7 7 7M12 7v12"/></svg>
+  </a>
 </body>
 </html>

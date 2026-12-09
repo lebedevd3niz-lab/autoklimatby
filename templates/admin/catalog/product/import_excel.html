@@ -3,6 +3,10 @@
   <div class="breadcrumbs"><a href="{% url 'admin:index' %}">Главная</a> › <a href="{% url 'admin:catalog_product_changelist' %}">Товары</a> › Импорт из Excel</div>
 {% endblock %}
 {% block content %}
+  <details class="admin-coach-tip"><summary>Что означают кнопки импорта?</summary>
+    <p>«Проверить файл» ничего не записывает. Изучите отчёт «создать / обновить / ошибок». «Применить импорт» меняет каталог только после успешной проверки.</p>
+    <p><a href="{% url 'admin_guide' %}#guide-excel">Пошаговая инструкция по экспорту и импорту Excel</a></p>
+  </details>
   <p>Сначала <a href="{% url 'admin:catalog_product_template_excel' %}">скачайте шаблон</a> и заполните лист «Товары». Категории создайте заранее в Admin. Повторный импорт обновляет товары по артикулу; фотографии добавляются отдельно в карточке товара.</p>
   <form id="excel-import-form" method="post" enctype="multipart/form-data" novalidate>
     {% csrf_token %}

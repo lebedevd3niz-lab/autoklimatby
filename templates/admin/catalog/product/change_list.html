@@ -1,6 +1,14 @@
 {% extends "admin/change_list.html" %}
 {% load i18n %}
 
+{% block content %}
+  <details class="admin-coach-tip"><summary>Как начать работу с товарами?</summary>
+    <p>Сначала проверьте категорию, затем создайте товар как черновик, добавьте фото и опубликуйте. Для массовых правок сначала скачайте Excel-копию.</p>
+    <p><a href="{% url 'admin_guide' %}#guide-first">Откройте пошаговую инструкцию</a></p>
+  </details>
+  {{ block.super }}
+{% endblock %}
+
 {% block object-tools-items %}
   {% if can_import_excel %}
     <li><a href="{% url 'admin:catalog_product_template_excel' %}">Скачать шаблон Excel</a></li>
