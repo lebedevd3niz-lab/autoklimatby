@@ -3,10 +3,13 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 
-from apps.core.views import healthz
+from apps.core.views import admin_guide, healthz
+
+admin.site.login_template = "admin/login_help.html"
 
 urlpatterns = [
     path("healthz/", healthz, name="healthz"),
+    path("admin/guide/", admin.site.admin_view(admin_guide), name="admin_guide"),
     path("admin/", admin.site.urls),
     path("", include("apps.web.urls")),
 ]

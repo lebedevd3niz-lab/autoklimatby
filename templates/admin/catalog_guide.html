@@ -1,0 +1,49 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrahead %}{{ block.super }}<script defer src="{% static 'admin/js/catalog_guide.js' %}"></script>{% endblock %}
+
+{% block breadcrumbs %}
+  <div class="breadcrumbs"><a href="{% url 'admin:index' %}">Главная</a> › Пошаговая помощь</div>
+{% endblock %}
+
+{% block content %}
+<div class="catalog-guide" data-catalog-guide data-guide-user="{{ request.user.pk }}">
+  <p class="guide-lead">Эта памятка ведёт по обычной работе с каталогом. Все изменения сохраняются только после нажатия «Сохранить». Начните с одного товара, проверьте его на сайте и затем переходите к Excel.</p>
+  <div class="guide-tracker" data-guide-tracker hidden>
+    <div><strong data-guide-progress aria-live="polite">Отмечено 0 из 8 шагов</strong><button type="button" class="guide-reset" data-guide-reset>Начать заново</button></div>
+    <progress data-guide-bar max="8" value="0">0 из 8</progress>
+    <p>Отмечайте шаги сами после проверки результата. Отметки хранятся только в этом браузере и не меняют товары.</p>
+  </div>
+  <nav class="guide-jumps" aria-label="Разделы инструкции">
+    <a href="#guide-first">Первый товар</a>
+    <a href="#guide-excel">Excel</a>
+    <a href="#guide-service">Услуги</a>
+    <a href="#guide-fix">Исправления</a>
+  </nav>
+
+  <h2 id="guide-first">Первый товар: от входа до публикации</h2>
+  <ol class="guide-steps">
+    <li data-guide-step><div><span class="guide-number">01</span><h3>Войдите в Admin</h3></div><p>На странице входа укажите служебный номер телефона и пароль. Если видите главную страницу Admin, вход выполнен. Пароль никому не отправляйте. Выход — ссылка «Выйти» вверху панели.</p></li>
+    <li data-guide-step><div><span class="guide-number">02</span><h3>Проверьте категорию</h3></div><p>Откройте «Категории». Если нужная уже есть, используйте её. Иначе нажмите «Добавить», заполните название; адрес (slug) подставится автоматически. Оставьте «Показывать» включённым и сохраните.</p>{% if perms.catalog.add_category %}<a class="guide-action" href="{% url 'admin:catalog_category_add' %}">Добавить категорию →</a>{% endif %}</li>
+    <li data-guide-step><div><span class="guide-number">03</span><h3>Создайте товар как черновик</h3></div><p>Откройте «Товары → Добавить». Введите уникальный артикул, название, категорию и описание. Цена указывается в BYN; если она не подтверждена, оставьте поле пустым. Пустой остаток означает «неизвестно», ноль — «нет в наличии». Выберите статус «Черновик» и нажмите «Сохранить» внизу.</p>{% if perms.catalog.add_product %}<a class="guide-action" href="{% url 'admin:catalog_product_add' %}">Добавить товар →</a>{% endif %}</li>
+    <li data-guide-step><div><span class="guide-number">04</span><h3>Добавьте фотографию</h3></div><p>Откройте сохранённый товар из списка. Внизу найдите «Фотографии», добавьте одну фотографию, заполните описание изображения и отметьте «Главное». Нажмите «Сохранить». На Vercel загружайте по одному файлу за сохранение, до 3 МБ; подойдут JPEG, PNG и WebP. Используйте только фото, которые можно публиковать.</p>{% if perms.catalog.view_product %}<a class="guide-action" href="{% url 'admin:catalog_product_changelist' %}">Открыть список товаров →</a>{% endif %}</li>
+    <li data-guide-step><div><span class="guide-number">05</span><h3>Проверьте и опубликуйте</h3></div><p>До публикации проверьте в Admin название, цену, описание и фотографию. Затем смените статус на «Опубликован» и снова нажмите «Сохранить». Откройте публичный каталог и найдите товар по названию или артикулу. Проверьте карточку, цену, изображение и мобильный вид. Если нашли ошибку, верните «Черновик», сохраните и исправьте.</p><a class="guide-action" href="{% url 'web:catalog' %}" target="_blank" rel="noopener noreferrer">Проверить каталог ↗</a></li>
+  </ol>
+
+  <h2 id="guide-excel">Много товаров и выгрузка Excel</h2>
+  <ol class="guide-steps" start="6">
+    <li data-guide-step><div><span class="guide-number">06</span><h3>Сохраните копию каталога</h3></div><p>В «Товары» нажмите «Экспорт в Excel» и сохраните файл <code>.xlsx</code> на свой компьютер. Это снимок товаров и цен перед массовыми правками. Фотографии Excel не содержит; для полного восстановления базы нужен отдельный бэкап.</p>{% if perms.catalog.view_product %}<a class="guide-action" href="{% url 'admin:catalog_product_export_excel' %}">Скачать экспорт →</a>{% endif %}</li>
+    <li data-guide-step><div><span class="guide-number">07</span><h3>Подготовьте файл</h3></div><p>Для новых товаров скачайте шаблон. Сначала создайте нужные категории в Admin. Не меняйте заголовки столбцов и сохраняйте артикулы как текст. Повторный импорт обновляет существующий товар по артикулу; фотографии добавляются отдельно.</p>{% if perms.catalog.add_product %}<a class="guide-action" href="{% url 'admin:catalog_product_template_excel' %}">Скачать шаблон →</a>{% endif %}</li>
+    <li data-guide-step><div><span class="guide-number">08</span><h3>Сначала проверьте, потом примените</h3></div><p>Откройте «Импорт из Excel», выберите <code>.xlsx</code> и нажмите «Проверить файл». Прочитайте числа «создать / обновить / ошибок» и первые строки. При ошибках исправьте файл и проверьте снова. Лишь затем нажмите «Применить импорт». Откройте товары и сайт, чтобы проверить результат.</p>{% if perms.catalog.add_product and perms.catalog.change_product %}<a class="guide-action" href="{% url 'admin:catalog_product_import_excel' %}">Проверить файл для импорта →</a>{% endif %}</li>
+  </ol>
+
+  <h2 id="guide-service">Услуги и готовые позиции</h2>
+  <p>Услуга создаётся в разделе «Товары»: выберите категорию «Услуги», оставьте остаток пустым и опишите работу. После публикации запись появится на странице «Услуги». Для подготовленных записей Яндекс Карт есть отдельный одноразовый импорт; существующие записи он не переписывает, цены и фото не переносит.</p>
+  {% if perms.catalog.add_category and perms.catalog.add_product %}<p><a class="guide-action" href="{% url 'admin:catalog_product_import_yandex' %}">Посмотреть позиции из Яндекс Карт →</a></p>{% endif %}
+
+  <h2 id="guide-fix">Изменить, скрыть и восстановить</h2>
+  <p>Откройте товар из списка, измените нужные поля и нажмите «Сохранить». Статус «Черновик» временно скрывает товар с сайта; «Архив» убирает его из публичного каталога без удаления записи. Для исправления Excel-импорта подготовьте новый файл и проверьте его заново. Кнопки отмены импорта нет. При крупной ошибке используйте заранее созданную резервную копию базы.</p>
+  <p class="guide-caution">Не публикуйте неподтверждённые цены, остатки и чужие фотографии. Если не видите кнопку из этой инструкции, проверьте права вашей учётной записи у владельца панели.</p>
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "admin/change_form.html" %}
+
+{% block form_top %}
+  <details class="admin-coach-tip"><summary>Подсказка: как заполнить категорию</summary>
+    <p>Укажите понятное название. Адрес подставится автоматически; после публикации лучше его не менять. Сохраните категорию и затем добавьте товар.</p>
+    <p><a href="{% url 'admin_guide' %}#guide-first">Смотрите шаг 2 инструкции</a></p>
+  </details>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "admin/change_form.html" %}
+
+{% block form_top %}
+  <details class="admin-coach-tip"><summary>Подсказка: как заполнить товар</summary>
+    <p>Сначала сохраните товар как черновик. Затем откройте его снова, добавьте фото с описанием и отметьте главное. После проверки смените статус на «Опубликован» и сохраните.</p>
+    <p><a href="{% url 'admin_guide' %}#guide-first">Открыть пошаговую инструкцию</a></p>
+  </details>
+{% endblock %}

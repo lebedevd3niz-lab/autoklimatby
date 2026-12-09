@@ -1,0 +1,140 @@
+.admin-login-hint {
+  max-width: 38rem;
+  margin: 0 0 1.5rem;
+  color: var(--body-quiet-color);
+  line-height: 1.6;
+}
+.admin-coach-tip {
+  max-width: 48rem;
+  margin: 0 0 1.3rem;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--link-fg);
+  background: var(--darkened-bg);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.admin-coach-tip summary {
+  color: var(--link-fg);
+  font-weight: 700;
+  cursor: pointer;
+}
+.admin-coach-tip p {
+  margin: 0.75rem 0 0;
+}
+.catalog-guide {
+  max-width: 68rem;
+  line-height: 1.65;
+}
+.catalog-guide h2 {
+  margin: 2.4rem 0 1rem;
+  font-size: 1.35rem;
+}
+.catalog-guide h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.guide-lead {
+  max-width: 52rem;
+  font-size: 1.05rem;
+}
+.guide-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.4rem 0;
+}
+.guide-jumps a,
+.guide-action {
+  display: inline-block;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--hairline-color);
+  border-radius: 0.3rem;
+  background: var(--darkened-bg);
+}
+.guide-jumps a:hover,
+.guide-action:hover {
+  border-color: var(--link-fg);
+}
+.guide-steps {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.guide-steps li {
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--hairline-color);
+  border-radius: 0.35rem;
+  background: var(--darkened-bg);
+}
+.guide-steps li > div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+}
+.guide-steps li p {
+  margin: 0.7rem 0 0.9rem;
+}
+.guide-number {
+  color: var(--link-fg);
+  font-weight: 700;
+}
+.guide-caution {
+  margin-top: 1.4rem;
+  padding: 0.9rem 1rem;
+  border-left: 3px solid var(--link-fg);
+  background: var(--darkened-bg);
+}
+.guide-tracker {
+  max-width: 38rem;
+  margin: 1.4rem 0;
+  padding: 1rem;
+  border: 1px solid var(--hairline-color);
+  border-radius: 0.35rem;
+  background: var(--darkened-bg);
+}
+.guide-tracker[hidden] {
+  display: none;
+}
+.guide-tracker > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+.guide-tracker progress {
+  display: block;
+  width: 100%;
+  margin: 0.8rem 0;
+  accent-color: var(--link-fg);
+}
+.guide-tracker p {
+  margin: 0;
+  color: var(--body-quiet-color);
+}
+.guide-reset,
+.guide-complete {
+  min-height: 36px;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--hairline-color);
+  border-radius: 0.3rem;
+  background: var(--body-bg);
+  color: var(--link-fg);
+  cursor: pointer;
+}
+.guide-complete {
+  display: block;
+  margin-top: 0.9rem;
+}
+.guide-steps li.is-complete {
+  border-color: var(--link-fg);
+}
+.guide-steps li.is-complete .guide-number::after {
+  content: " ✓";
+}
+.guide-reset:hover,
+.guide-complete:hover {
+  border-color: var(--link-fg);
+}
